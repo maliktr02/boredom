@@ -11,7 +11,9 @@
     "sync": "npm run build && cap sync",
     "android:add": "cap add android",
     "apk": "npm run build && cap sync android && cd android && gradlew.bat assembleDebug",
-    "android:install": "cd android && gradlew.bat installDebug"
+    "android:install": "cd android && gradlew.bat installDebug",
+    "icons": "node scripts/make-icons.mjs && npx @capacitor/assets generate --android",
+    "icons:preview": "node scripts/preview-icons.mjs"
   },
   "repository": {
     "type": "git",
