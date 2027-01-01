@@ -74,16 +74,19 @@ export function detectSystemLanguage(): Language {
   return SUPPORTED_LANGUAGES.find((l) => nav.startsWith(l)) ?? "en";
 }
 
-export function initI18n() {
+export function initI18n(language: Language | "system" = "system") {
   void i18n.use(initReactI18next).init({
     resources,
-    lng: detectSystemLanguage(),
+    lng: language === "system" ? detectSystemLanguage() : language,
     fallbackLng: "en",
     interpolation: { escapeValue: false },
   });
+  document.documentElement.lang = i18n.language;
 }
 
 export function setLanguage(lang: Language | "system") {
+  // Must never run before initI18n() — i18next internals are undefined then.
+  if (!i18n.isInitialized) return;
   void i18n.changeLanguage(lang === "system" ? detectSystemLanguage() : lang);
   document.documentElement.lang = i18n.language;
 }

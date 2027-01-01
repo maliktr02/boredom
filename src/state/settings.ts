@@ -1,7 +1,7 @@
 import i18n from "../i18n";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { detectSystemLanguage, setLanguage, type Language } from "../i18n";
+import { setLanguage, type Language } from "../i18n";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -29,13 +29,6 @@ export const useSettings = create<SettingsState>()(
     { name: "boredom.settings" },
   ),
 );
-
-/** Called once at startup, before React renders. */
-export function initSettings() {
-  const { theme, language } = useSettings.getState();
-  void theme; // persisted value is applied by applyTheme()
-  setLanguage(language === "system" ? detectSystemLanguage() : language);
-}
 
 export function resolveTheme(mode: ThemeMode): "light" | "dark" {
   if (mode !== "system") return mode;
