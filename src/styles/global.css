@@ -1,0 +1,235 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --font:
+    -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    sans-serif;
+
+  /* light theme (default) */
+  --bg: #e7e2d8;
+  --fg: #24282e;
+  --surface: #efebe2;
+  --surface-raised: #f6f3ec;
+  --line: rgba(36, 40, 46, 0.14);
+  --muted: rgba(36, 40, 46, 0.58);
+  --accent: #24282e;
+  --accent-fg: #e7e2d8;
+
+  --radius: 12px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+[data-theme="dark"] {
+  --bg: #24282e;
+  --fg: #e7e2d8;
+  --surface: #2b3038;
+  --surface-raised: #323841;
+  --line: rgba(231, 226, 216, 0.16);
+  --muted: rgba(231, 226, 216, 0.6);
+  --accent: #e7e2d8;
+  --accent-fg: #24282e;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.05s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  min-height: 100dvh;
+  padding: calc(1rem + var(--safe-t)) 1rem calc(1rem + var(--safe-b));
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.header .tagline {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.header .spacer {
+  flex: 1;
+}
+
+/* ---------- Home ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem;
+  min-height: 96px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  animation: rise 0.3s ease backwards;
+}
+
+.game-card .name {
+  font-weight: 650;
+  font-size: 1.05rem;
+}
+
+.game-card .tagline {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.game-card.soon {
+  opacity: 0.55;
+}
+
+.badge {
+  margin-top: auto;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.1rem 0.5rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Settings row ---------- */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.settings-row .label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: 4.5rem;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.segmented button {
+  border-radius: 99px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ---------- Game shell ---------- */
+.game-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.3rem 0.9rem;
+}
+
+.stat .label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.stat .value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.spacer {
+  flex: 1;
+}

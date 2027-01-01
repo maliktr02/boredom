@@ -1,0 +1,86 @@
+import { useTranslation } from "react-i18next";
+import type { GameId } from "../App";
+import { useSettings, type ThemeMode } from "../state/settings";
+import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
+
+const UPCOMING = [
+  "sudoku",
+  "minesweeper",
+  "chess",
+] as const;
+
+interface Props {
+  onOpen: (game: GameId) => void;
+}
+
+export function Home({ onOpen }: Props) {
+  const { t } = useTranslation();
+  const { theme, setTheme, language, setLanguage } = useSettings();
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div>
+          <h1>{t("app.name")}</h1>
+          <div className="tagline">{t("home.tagline")}</div>
+        </div>
+      </header>
+
+      <main className="game-grid">
+        <button
+          className="game-card"
+          style={{ animationDelay: "0ms" }}
+          onClick={() => onOpen("2048")}
+        >
+          <span className="name">{t("game.2048")}</span>
+          <span className="tagline">{t("game.2048.tagline")}</span>
+        </button>
+
+        {UPCOMING.map((key, i) => (
+          <button
+            key={key}
+            className="game-card soon"
+            disabled
+            style={{ animationDelay: `${(i + 1) * 40}ms` }}
+          >
+            <span className="name">{t(`game.${key}`)}</span>
+            <span className="tagline">{t(`game.${key}.tagline`)}</span>
+            <span className="badge">{t("common.soon")}</span>
+          </button>
+        ))}
+      </main>
+
+      <footer style={{ marginTop: "2rem", display: "grid", gap: "0.6rem" }}>
+        <div className="settings-row">
+          <span className="label">{t("common.theme")}</span>
+          <div className="segmented" role="group">
+            {(["system", "light", "dark"] as ThemeMode[]).map((mode) => (
+              <button
+                key={mode}
+                aria-pressed={theme === mode}
+                onClick={() => setTheme(mode)}
+              >
+                {t(`theme.${mode}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
+          <span className="label">{t("common.language")}</span>
+          <div className="segmented" role="group">
+            {SUPPORTED_LANGUAGES.map((lang: Language) => (
+              <button
+                key={lang}
+                aria-pressed={language === lang}
+                onClick={() => setLanguage(lang)}
+              >
+                {lang.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
