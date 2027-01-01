@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.local
+
+# Android (regenerate with: npm run android:add)
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+
+# OS
+.DS_Store
+Thumbs.db

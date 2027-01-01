@@ -1,0 +1,91 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+export const SUPPORTED_LANGUAGES = ["tr", "en"] as const;
+export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+
+export const resources = {
+  tr: {
+    translation: {
+      "app.name": "boredom",
+      "home.tagline": "klasik zekâ ve tahta oyunları",
+      "common.back": "Geri",
+      "common.newGame": "Yeni oyun",
+      "common.undo": "Geri al",
+      "common.score": "Puan",
+      "common.best": "Rekor",
+      "common.soon": "Yakında",
+      "common.gameOver": "Oyun bitti",
+      "common.tryAgain": "Tekrar dene",
+      "common.keepPlaying": "Oynamaya devam et",
+      "common.settings": "Ayarlar",
+      "common.theme": "Tema",
+      "common.language": "Dil",
+      "theme.system": "Sistem",
+      "theme.light": "Açık",
+      "theme.dark": "Koyu",
+      "game.2048": "2048",
+      "game.2048.tagline": "kaydır, birleştir, ulaştır",
+      "game.sudoku": "Sudoku",
+      "game.sudoku.tagline": "9x9 mantık",
+      "game.minesweeper": "Mayın Tarlası",
+      "game.minesweeper.tagline": "bas, işaretle, aç",
+      "game.chess": "Satranç",
+      "game.chess.tagline": "çevrimdışı yapay zekâ",
+      "game.2048.win": "{{value}} yapıldı!",
+      "game.2048.over": "Hamle kalmadı",
+    },
+  },
+  en: {
+    translation: {
+      "app.name": "boredom",
+      "home.tagline": "classic board & mind games",
+      "common.back": "Back",
+      "common.newGame": "New game",
+      "common.undo": "Undo",
+      "common.score": "Score",
+      "common.best": "Best",
+      "common.soon": "Soon",
+      "common.gameOver": "Game over",
+      "common.tryAgain": "Try again",
+      "common.keepPlaying": "Keep playing",
+      "common.settings": "Settings",
+      "common.theme": "Theme",
+      "common.language": "Language",
+      "theme.system": "System",
+      "theme.light": "Light",
+      "theme.dark": "Dark",
+      "game.2048": "2048",
+      "game.2048.tagline": "slide, merge, reach",
+      "game.sudoku": "Sudoku",
+      "game.sudoku.tagline": "9x9 logic",
+      "game.minesweeper": "Minesweeper",
+      "game.minesweeper.tagline": "tap, flag, reveal",
+      "game.chess": "Chess",
+      "game.chess.tagline": "offline AI",
+      "game.2048.win": "{{value}} reached!",
+      "game.2048.over": "No moves left",
+    },
+  },
+} as const;
+
+export function detectSystemLanguage(): Language {
+  const nav = navigator.language.toLowerCase();
+  return SUPPORTED_LANGUAGES.find((l) => nav.startsWith(l)) ?? "en";
+}
+
+export function initI18n() {
+  void i18n.use(initReactI18next).init({
+    resources,
+    lng: detectSystemLanguage(),
+    fallbackLng: "en",
+    interpolation: { escapeValue: false },
+  });
+}
+
+export function setLanguage(lang: Language | "system") {
+  void i18n.changeLanguage(lang === "system" ? detectSystemLanguage() : lang);
+  document.documentElement.lang = i18n.language;
+}
+
+export default i18n;
