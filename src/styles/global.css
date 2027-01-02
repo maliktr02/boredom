@@ -1,36 +1,84 @@
-/* ---------- Design tokens ---------- */
+/* ============================================================
+   boredom — design tokens ("Paper & Ink" + teal accent)
+   Base brand: paper #e7e2d8 · ink #24282e · accent teal #2f6f6a
+   ============================================================ */
 :root {
-  --font:
+  /* type */
+  --font-body:
     -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
     sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    serif;
+  --text-scale: 1; /* user setting: 0.85 | 1 | 1.15 | 1.3 */
+  --text-xs: calc(0.68rem * var(--text-scale));
+  --text-sm: calc(0.82rem * var(--text-scale));
+  --text-md: calc(0.95rem * var(--text-scale));
+  --text-lg: calc(1.15rem * var(--text-scale));
+  --text-xl: calc(1.45rem * var(--text-scale));
+  --text-2xl: calc(1.9rem * var(--text-scale));
 
-  /* light theme (default) */
+  /* light theme: paper elevations go lighter as they rise */
   --bg: #e7e2d8;
+  --surface-1: #ece8de;
+  --surface-2: #f1ede4;
+  --surface-3: #f6f3ec;
+  --surface-4: #fbf9f4;
   --fg: #24282e;
-  --surface: #efebe2;
-  --surface-raised: #f6f3ec;
-  --line: rgba(36, 40, 46, 0.14);
-  --muted: rgba(36, 40, 46, 0.58);
-  --accent: #24282e;
-  --accent-fg: #e7e2d8;
+  --fg-2: rgba(36, 40, 46, 0.78);
+  --muted: rgba(36, 40, 46, 0.55);
+  --line: rgba(36, 40, 46, 0.13);
+  --line-strong: rgba(36, 40, 46, 0.28);
 
-  --radius: 12px;
+  --accent: #2f6f6a;
+  --accent-strong: #255a56;
+  --accent-fg: #f2f7f6;
+  --accent-soft: rgba(47, 111, 106, 0.12);
+  --danger: #a34d3f;
+
+  /* elevation shadows (warm, like ink bleed on paper) */
+  --shadow-1: 0 1px 2px rgba(36, 40, 46, 0.08);
+  --shadow-2: 0 2px 6px rgba(36, 40, 46, 0.1), 0 8px 20px rgba(36, 40, 46, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 99px;
+
+  /* motion: spring-first */
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-quick: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
 [data-theme="dark"] {
-  --bg: #24282e;
+  /* dark theme: ink elevations go lighter as they rise */
+  --bg: #1e2126;
+  --surface-1: #24282e;
+  --surface-2: #2b3038;
+  --surface-3: #333944;
+  --surface-4: #3b4350;
   --fg: #e7e2d8;
-  --surface: #2b3038;
-  --surface-raised: #323841;
-  --line: rgba(231, 226, 216, 0.16);
-  --muted: rgba(231, 226, 216, 0.6);
-  --accent: #e7e2d8;
-  --accent-fg: #24282e;
+  --fg-2: rgba(231, 226, 216, 0.82);
+  --muted: rgba(231, 226, 216, 0.58);
+  --line: rgba(231, 226, 216, 0.14);
+  --line-strong: rgba(231, 226, 216, 0.3);
+
+  --accent: #6fb5ac;
+  --accent-strong: #8ccbc3;
+  --accent-fg: #14231f;
+  --accent-soft: rgba(111, 181, 172, 0.14);
+  --danger: #d98a7a;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- Base ---------- */
+/* ============================================================ base */
 * {
   box-sizing: border-box;
 }
@@ -43,7 +91,8 @@ body,
 
 body {
   margin: 0;
-  font-family: var(--font);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
@@ -51,8 +100,8 @@ body {
   overscroll-behavior: none;
   touch-action: manipulation;
   transition:
-    background 0.25s ease,
-    color 0.25s ease;
+    background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
 }
 
 button {
@@ -61,15 +110,16 @@ button {
   background: none;
   border: none;
   padding: 0.5rem 0.9rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    background 0.15s ease,
-    transform 0.05s ease;
+    background var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--spring),
+    box-shadow var(--dur-quick) var(--ease-out);
 }
 
 button:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 button:not(:disabled):hover {
@@ -81,38 +131,51 @@ button:disabled {
   cursor: default;
 }
 
-/* ---------- Layout ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================ layout
+   (logical properties throughout — RTL-ready) */
 .app {
   min-height: 100dvh;
-  padding: calc(1rem + var(--safe-t)) 1rem calc(1rem + var(--safe-b));
+  padding-block: calc(1rem + var(--safe-t)) calc(1rem + var(--safe-b));
+  padding-inline: 1rem;
   max-width: 560px;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0 1rem;
+  padding-block: 0.5rem 1rem;
 }
 
 .header h1 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 .header .tagline {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
-.header .spacer {
+.spacer {
   flex: 1;
 }
 
-/* ---------- Home ---------- */
+/* ============================================================ home */
 .game-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -126,21 +189,27 @@ button:disabled {
   gap: 0.25rem;
   padding: 1rem;
   min-height: 96px;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-align: left;
-  animation: rise 0.3s ease backwards;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  text-align: start;
+  animation: rise var(--dur-slow) var(--spring) backwards;
+}
+
+.game-card:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
 }
 
 .game-card .name {
   font-weight: 650;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
 }
 
 .game-card .tagline {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .game-card.soon {
@@ -148,24 +217,24 @@ button:disabled {
 }
 
 .badge {
-  margin-top: auto;
-  font-size: 0.68rem;
+  margin-block-start: auto;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   padding: 0.1rem 0.5rem;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.98);
   }
 }
 
-/* ---------- Settings row ---------- */
+/* ============================================================ settings */
 .settings-row {
   display: flex;
   align-items: center;
@@ -175,23 +244,23 @@ button:disabled {
 
 .settings-row .label {
   color: var(--muted);
-  font-size: 0.85rem;
-  min-width: 4.5rem;
+  font-size: var(--text-sm);
+  min-inline-size: 4.5rem;
 }
 
 .segmented {
   display: inline-flex;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   padding: 2px;
   gap: 2px;
 }
 
 .segmented button {
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   padding: 0.3rem 0.8rem;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .segmented button[aria-pressed="true"] {
@@ -199,12 +268,12 @@ button:disabled {
   color: var(--accent-fg);
 }
 
-/* ---------- Game shell ---------- */
+/* ============================================================ game shell */
 .game-toolbar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-block-end: 0.75rem;
   flex-wrap: wrap;
 }
 
@@ -212,14 +281,14 @@ button:disabled {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 0.3rem 0.9rem;
 }
 
 .stat .label {
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -230,6 +299,9 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-.spacer {
-  flex: 1;
+/* logo lockup in the header */
+.logo {
+  display: block;
+  height: 1.4em;
+  width: auto;
 }

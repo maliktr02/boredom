@@ -11,9 +11,9 @@
   gap: 8px;
   aspect-ratio: 1;
   padding: 8px;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   touch-action: none;
   user-select: none;
   max-width: 100%;
@@ -110,7 +110,7 @@
   gap: 0.75rem;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(2px);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   animation: overlay-in 0.25s ease;
   text-align: center;
 }

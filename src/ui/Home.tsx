@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { GameId } from "../App";
-import { useSettings, type ThemeMode } from "../state/settings";
+import { Logo } from "../assets/Logo";
+import { useSettings, type TextSize, type ThemeMode } from "../state/settings";
 import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
 
 const UPCOMING = [
@@ -15,13 +16,14 @@ interface Props {
 
 export function Home({ onOpen }: Props) {
   const { t } = useTranslation();
-  const { theme, setTheme, language, setLanguage } = useSettings();
+  const { theme, setTheme, language, setLanguage, textSize, setTextSize } =
+    useSettings();
 
   return (
     <div className="app">
       <header className="header">
         <div>
-          <h1>{t("app.name")}</h1>
+          <Logo variant="wordmark" className="logo" />
           <div className="tagline">{t("home.tagline")}</div>
         </div>
       </header>
@@ -61,6 +63,21 @@ export function Home({ onOpen }: Props) {
                 onClick={() => setTheme(mode)}
               >
                 {t(`theme.${mode}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
+          <span className="label">{t("common.textSize")}</span>
+          <div className="segmented" role="group">
+            {(["s", "m", "l", "xl"] as TextSize[]).map((size) => (
+              <button
+                key={size}
+                aria-pressed={textSize === size}
+                onClick={() => setTextSize(size)}
+              >
+                {t(`textsize.${size}`)}
               </button>
             ))}
           </div>
