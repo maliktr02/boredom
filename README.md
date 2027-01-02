@@ -1,49 +1,84 @@
 # boredom
 
-Klasik zekâ ve tahta oyunları merkezi — tamamen çevrimdışı, reklamsız,
-hesapsız, açık kaynak. Tek indirme, tüm platformlar.
+A hub for classic board and mind games — completely offline, ad-free, account
+-free, and open source. One download; everything stays on your device.
 
-**Stack:** TypeScript + React (Vite) · Mobil: Capacitor (Android öncelikli) ·
-Masaüstü: Tauri (planlı)
+**Stack:** TypeScript + React (Vite) · Mobile: Capacitor (Android first) ·
+Desktop: Tauri (planned)
 
-## Oyunlar
+## Games
 
-| Oyun | Durum |
+| Game | Status |
 | --- | --- |
-| 2048 | ✅ oynanabilir (sürükle/kaydır + klavye, geri alma, rekor) |
-| Sudoku | 🚧 planlı |
-| Mayın Tarlası | 🚧 planlı |
-| Satranç (çevrimdışı yapay zekâ + 2 kişilik) | 🚧 planlı |
+| 2048 | ✔ playable (swipe + keyboard, undo, best score, stats) |
+| Sudoku | planned |
+| Minesweeper | planned |
+| Chess (offline AI + local two-player) | planned |
 
-Sonraki: Reversi, Mahjong Solitaire, Klondike, Amiral Battı…
+Next up: Reversi, Mahjong Solitaire, Klondike, Battleship.
 
-## Geliştirme
+## Why
+
+Modern mobile gaming means ads, trackers, accounts, and constant networking.
+boredom is the opposite: no network permission at all (literally — the
+Android manifest does not request `INTERNET`), no analytics, no in-app
+purchases. Game rules are plain TypeScript with unit tests; progress lives in
+local storage and can be exported to a file (Settings → Backup).
+
+Available in 31 languages, including full right-to-left support.
+
+## Development
 
 ```sh
 npm install
-npm run dev          # tarayıcıda geliştirme (http://localhost:5173)
-npm test             # oyun kuralları birim testleri
-npm run build        # tip kontrolü + web derlemesi
+npm run dev          # develop in the browser (http://localhost:5173)
+npm test             # unit tests for game logic
+npm run build        # type-check + production web build
 ```
 
 ### Android (APK)
 
+Prerequisite: Android SDK (`ANDROID_HOME` set) and a recent JDK.
+
 ```sh
-npm run sync         # build + cap sync
-npm run apk          # debug APK üretir → android/app/build/outputs/apk/debug/
+npm run apk          # build web assets, sync Capacitor, assemble debug APK
 ```
 
-Gereksinimler: Android SDK (`ANDROID_HOME`), JDK 21+.
+The APK is written to
+`android/app/build/outputs/apk/debug/app-debug.apk`.
 
-## Mimari
+### Release builds
 
-- `src/games/<oyun>/logic.ts` — saf, framework'ten bağımsız kurallar (test edilebilir)
-- `src/games/<oyun>/store.ts` — zustand durumu + kalıcı kayıt (localStorage)
-- `src/platform/bridge.ts` — tek platform köprüsü; oyun kodu **asla**
-  `@capacitor/*` veya Tauri API'sını doğrudan import etmez
-- `src/i18n/` — TR/EN; yeni diller ARB mantığıyla genişletilir
-- Tema: `#e7e2d8` / `#24282e` temel tonları, açık/koyu/sistem
+See [`PLAYLAUNCH.md`](PLAYLAUNCH.md) for the full checklist: version file,
+signing, AAB, and store listing.
 
-## Lisans
+## Repository layout
 
-Açık kaynak (lisans seçimi bekleniyor).
+```
+src/
+  games/<id>/        one folder per game: logic.ts (pure), store.ts, UI
+  ui/                shared chrome: tabs, settings, about, icons, art
+  platform/          PlatformBridge seam (Capacitor/native vs web)
+  i18n/              language registry + i18next setup
+  locales/           one JSON pack per language (31 languages)
+  state/             persisted zustand stores (settings, stats)
+  styles/            design tokens + global stylesheet (logical CSS, RTL-safe)
+scripts/             logo/icon generators, locale + license generators
+assets/, android/    brand sources and the Capacitor Android project
+```
+
+## Contributing
+
+Contributions are welcome — new games, translations, and design help. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Translations start as machine
+translations; native-speaker corrections are especially valued.
+
+## Documentation
+
+- [`PRIVACY.md`](PRIVACY.md) — the entire data policy is "none".
+- [`DONATIONS.md`](DONATIONS.md) — optional support channels.
+- [`PLAYLAUNCH.md`](PLAYLAUNCH.md) — release engineering checklist.
+
+## License
+
+[MIT](LICENSE) © 2027 maliktr02
