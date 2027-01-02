@@ -6,7 +6,7 @@ import {
   type TextSize,
   type ThemeMode,
 } from "../state/settings";
-import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
+import { LANGUAGES, type Language } from "../i18n";
 import { VERSION_LABEL } from "./About";
 
 export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
@@ -111,16 +111,24 @@ export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
           </div>
         </div>
 
-        <div className="settings-row">
+        <div className="settings-row language-row">
           <span className="label">{t("common.language")}</span>
-          <div className="segmented" role="group">
-            {SUPPORTED_LANGUAGES.map((lang: Language) => (
+          <div className="language-grid" role="group">
+            <button
+              className="language-chip"
+              aria-pressed={language === "system"}
+              onClick={() => setLanguage("system")}
+            >
+              {t("theme.system")}
+            </button>
+            {LANGUAGES.map(({ code, native }) => (
               <button
-                key={lang}
-                aria-pressed={language === lang}
-                onClick={() => setLanguage(lang)}
+                key={code}
+                className="language-chip"
+                aria-pressed={language === code}
+                onClick={() => setLanguage(code as Language)}
               >
-                {lang.toUpperCase()}
+                {native}
               </button>
             ))}
           </div>

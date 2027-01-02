@@ -1,182 +1,76 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import { LANGUAGES, isRtl, type Language } from "./languages";
 
-export const SUPPORTED_LANGUAGES = ["tr", "en"] as const;
-export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+export { LANGUAGES, isRtl };
+export type { Language };
+export const SUPPORTED_LANGUAGES = LANGUAGES.map((l) => l.code) as Language[];
 
-export const resources = {
-  tr: {
-    translation: {
-      "app.name": "boredom",
-      "home.tagline": "klasik zekâ ve tahta oyunları",
-      "common.back": "Geri",
-      "common.newGame": "Yeni oyun",
-      "common.undo": "Geri al",
-      "common.score": "Puan",
-      "common.best": "Rekor",
-      "common.soon": "Yakında",
-      "common.gameOver": "Oyun bitti",
-      "common.tryAgain": "Tekrar dene",
-      "common.keepPlaying": "Oynamaya devam et",
-      "common.settings": "Ayarlar",
-      "common.theme": "Tema",
-      "common.language": "Dil",
-      "common.textSize": "Yazı",
-      "common.motion": "Hareket",
-      "common.sound": "Ses",
-      "common.haptics": "Titreşim",
-      "common.on": "Açık",
-      "common.off": "Kapalı",
-      "motion.system": "Sistem",
-      "motion.full": "Tam",
-      "motion.low": "Az",
-      "textsize.s": "K",
-      "textsize.m": "N",
-      "textsize.l": "B",
-      "textsize.xl": "EB",
-      "theme.system": "Sistem",
-      "theme.light": "Açık",
-      "theme.dark": "Koyu",
-      "game.2048": "2048",
-      "game.2048.card": "2048",
-      "game.2048.tagline": "kaydır, birleştir, ulaştır",
-      "game.sudoku": "Sudoku",
-      "game.sudoku.card": "Sudoku",
-      "game.sudoku.tagline": "9x9 mantık",
-      "game.minesweeper": "Mayın Tarlası",
-      "game.minesweeper.card": "Mayın",
-      "game.minesweeper.tagline": "bas, işaretle, aç",
-      "game.chess": "Satranç",
-      "game.chess.card": "Satranç",
-      "game.chess.tagline": "çevrimdışı yapay zekâ",
-      "game.2048.win": "{{value}} yapıldı!",
-      "game.2048.over": "Hamle kalmadı",
-      "tab.play": "Oyna",
-      "tab.stats": "İstatistik",
-      "tab.settings": "Ayarlar",
-      "stats.plays": "Oyun",
-      "stats.best": "Rekor",
-      "stats.wins": "Zafer",
-      "stats.empty": "Henüz veri yok — ilk oyununu oyna!",
-      "welcome.offline": "İnternet gerekmez — tek indirme, her zaman yanında",
-      "welcome.noAccount": "Hesap yok, üyelik yok",
-      "welcome.noData": "Hiçbir veriniz toplanmaz",
-      "welcome.openSource": "Açık kaynak (MIT)",
-      "welcome.start": "Başla",
-      "about.title": "Hakkında",
-      "about.license": "Lisans",
-      "about.thirdParty": "Üçüncü taraf lisanslar",
-      "about.support": "Destek ol",
-      "about.supportNote": "boredom ücretsiz ve reklamsız — istersen destekle:",
-      "about.source": "Kaynak kodu",
-      "about.privacy": "Gizlilik politikası",
-      "about.crashes": "Sorun günlüğü",
-      "about.crashesShow": "{{count}} kayıt",
-      "about.crashesShow_other": "{{count}} kayıt",
-      "about.crashesClear": "Günlüğü temizle",
-      "about.noAds": "Reklam yok",
-      "about.noAccount": "Hesap yok",
-      "about.noTracking": "İzleme yok",
-      "about.offline": "Tamamen çevrimdışı",
-    },
-  },
-  en: {
-    translation: {
-      "app.name": "boredom",
-      "home.tagline": "classic board & mind games",
-      "common.back": "Back",
-      "common.newGame": "New game",
-      "common.undo": "Undo",
-      "common.score": "Score",
-      "common.best": "Best",
-      "common.soon": "Soon",
-      "common.gameOver": "Game over",
-      "common.tryAgain": "Try again",
-      "common.keepPlaying": "Keep playing",
-      "common.settings": "Settings",
-      "common.theme": "Theme",
-      "common.language": "Language",
-      "common.textSize": "Text",
-      "common.motion": "Motion",
-      "common.sound": "Sound",
-      "common.haptics": "Haptics",
-      "common.on": "On",
-      "common.off": "Off",
-      "motion.system": "System",
-      "motion.full": "Full",
-      "motion.low": "Low",
-      "textsize.s": "S",
-      "textsize.m": "M",
-      "textsize.l": "L",
-      "textsize.xl": "XL",
-      "theme.system": "System",
-      "theme.light": "Light",
-      "theme.dark": "Dark",
-      "game.2048": "2048",
-      "game.2048.card": "2048",
-      "game.2048.tagline": "slide, merge, reach",
-      "game.sudoku": "Sudoku",
-      "game.sudoku.card": "Sudoku",
-      "game.sudoku.tagline": "9x9 logic",
-      "game.minesweeper": "Minesweeper",
-      "game.minesweeper.card": "Mines",
-      "game.minesweeper.tagline": "tap, flag, reveal",
-      "game.chess": "Chess",
-      "game.chess.card": "Chess",
-      "game.chess.tagline": "offline AI",
-      "game.2048.win": "{{value}} reached!",
-      "game.2048.over": "No moves left",
-      "tab.play": "Play",
-      "tab.stats": "Stats",
-      "tab.settings": "Settings",
-      "stats.plays": "Games",
-      "stats.best": "Best",
-      "stats.wins": "Wins",
-      "stats.empty": "No data yet — play your first game!",
-      "welcome.offline": "No internet needed — one download, always with you",
-      "welcome.noAccount": "No account, no sign-up",
-      "welcome.noData": "Your data is never collected",
-      "welcome.openSource": "Open source (MIT)",
-      "welcome.start": "Start playing",
-      "about.title": "About",
-      "about.license": "License",
-      "about.thirdParty": "Third-party licenses",
-      "about.support": "Support",
-      "about.supportNote": "boredom is free and ad-free — support it if you like:",
-      "about.source": "Source code",
-      "about.privacy": "Privacy policy",
-      "about.crashes": "Issue log",
-      "about.crashesShow_one": "{{count}} entry",
-      "about.crashesShow_other": "{{count}} entries",
-      "about.crashesClear": "Clear log",
-      "about.noAds": "No ads",
-      "about.noAccount": "No account",
-      "about.noTracking": "No tracking",
-      "about.offline": "Fully offline",
-    },
-  },
-} as const;
+// All packs are bundled (offline-first: no runtime fetching). ~30 KB gzipped
+// total; loading them eagerly keeps start-up synchronous and file:// safe.
+const packs = import.meta.glob<Record<string, string>>("../locales/*.json", {
+  eager: true,
+  import: "default",
+});
 
-export function detectSystemLanguage(): Language {
-  const nav = navigator.language.toLowerCase();
-  return SUPPORTED_LANGUAGES.find((l) => nav.startsWith(l)) ?? "en";
+const resources: Record<string, { translation: Record<string, string> }> = {};
+for (const [path, dict] of Object.entries(packs)) {
+  const code = path.match(/([^/]+)\.json$/)?.[1];
+  if (code) resources[code] = { translation: dict };
 }
 
-export function initI18n(language: Language | "system" = "system") {
+/** Map a BCP-47 browser tag ("tr-TR", "pt-BR", …) to one of our codes. */
+export function matchSystemLanguage(
+  tags: readonly string[],
+): Language | null {
+  for (const tag of tags) {
+    const t = tag.toLowerCase();
+    const exact = LANGUAGES.find((l) =>
+      l.matches?.some(
+        (m) => m === t || t === m || t.startsWith(`${m}-`) || t.startsWith(`${m}_`),
+      ),
+    );
+    if (exact) return exact.code as Language;
+    // prefix fallback: "zh-TW" → zh-CN family, "de-AT" → de
+    const prefix = LANGUAGES.find((l) =>
+      l.matches?.some((m) => t.startsWith(m.slice(0, 2)) && m.length <= 2),
+    );
+    if (prefix) return prefix.code as Language;
+  }
+  return null;
+}
+
+export function resolveSystemLanguage(): Language {
+  const tags = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  return matchSystemLanguage(tags ?? ["en"]) ?? "en";
+}
+
+/** Apply direction + lang attributes; CSS uses logical properties, so
+ *  flipping `dir` mirrors the whole UI. */
+export function applyDirection(language: string) {
+  document.documentElement.dir = isRtl(language) ? "rtl" : "ltr";
+  document.documentElement.lang = language;
+}
+
+export function initI18n(language: Language | "system") {
+  const lng = language === "system" ? resolveSystemLanguage() : language;
   void i18n.use(initReactI18next).init({
     resources,
-    lng: language === "system" ? detectSystemLanguage() : language,
+    lng,
     fallbackLng: "en",
+    returnNull: false,
     interpolation: { escapeValue: false },
   });
-  document.documentElement.lang = i18n.language;
+  applyDirection(lng);
 }
 
-export function setLanguage(lang: Language | "system") {
-  // Must never run before initI18n() — i18next internals are undefined then.
-  if (!i18n.isInitialized) return;
-  void i18n.changeLanguage(lang === "system" ? detectSystemLanguage() : lang);
-  document.documentElement.lang = i18n.language;
+/** Switch language at runtime (Settings screen). */
+export function setLanguage(language: Language | "system") {
+  const lng = language === "system" ? resolveSystemLanguage() : language;
+  applyDirection(lng);
+  void i18n.changeLanguage(lng);
 }
 
 export default i18n;

@@ -607,6 +607,34 @@ button:disabled {
   box-shadow: var(--shadow-1);
 }
 
+/* the 31-language picker stacks its label above a wrapping chip grid */
+.language-row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.language-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.language-chip {
+  font-size: var(--text-sm);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--fg-2);
+}
+
+.language-chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
 /* ============================================================ icons & icon buttons */
 .icon {
   inline-size: 1.25em;

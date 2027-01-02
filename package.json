@@ -15,7 +15,8 @@
     "icons": "node scripts/clean-logo.mjs && node scripts/make-icons.mjs && npx @capacitor/assets generate --android",
     "icons:preview": "node scripts/preview-icons.mjs",
     "logo": "node scripts/clean-logo.mjs",
-    "licenses": "node scripts/oss-licenses.mjs"
+    "licenses": "node scripts/oss-licenses.mjs",
+    "locales": "node scripts/gen-locales.mjs"
   },
   "repository": {
     "type": "git",
