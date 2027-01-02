@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Home } from "./ui/Home";
+import { Stats } from "./ui/Stats";
+import { Settings } from "./ui/Settings";
 import { GameShell } from "./ui/GameShell";
 import { BootSplash } from "./ui/BootSplash";
+import { TabBar, type Tab } from "./ui/Icons";
 import { TwentyFortyEight } from "./games/2048/TwentyFortyEight";
 import { platform } from "./platform/bridge";
+import { sfx } from "./platform/sfx";
 import { motionIsLow } from "./state/settings";
 
 export type GameId = "2048";
@@ -18,6 +22,7 @@ export interface TransitionOrigin {
 
 export default function App() {
   const [booted, setBooted] = useState(false);
+  const [tab, setTab] = useState<Tab>("play");
   const [game, setGame] = useState<GameId | null>(null);
   const [origin, setOrigin] = useState<TransitionOrigin | null>(null);
   const [exiting, setExiting] = useState(false);
@@ -44,16 +49,27 @@ export default function App() {
     setOrigin(null);
   };
 
-  // Hardware back button (Android): close the game, else let the app minimize.
+  const changeTab = (next: Tab) => {
+    if (next === tab) return;
+    sfx("tap");
+    setTab(next);
+  };
+
+  // Hardware back button (Android): game → close; other tab → play; else
+  // unhandled so backButton.ts minimizes the app.
   useEffect(() => {
     const onPop = (e: Event) => {
-      if (game === null) return; // unhandled → backButton.ts minimizes
-      e.preventDefault();
-      requestClose();
+      if (game !== null) {
+        e.preventDefault();
+        requestClose();
+      } else if (tab !== "play") {
+        e.preventDefault();
+        setTab("play");
+      }
     };
     window.addEventListener("boredom:back", onPop);
     return () => window.removeEventListener("boredom:back", onPop);
-  }, [game, requestClose]);
+  }, [game, tab, requestClose]);
 
   useEffect(() => {
     platform.keepAwake(game !== null);
@@ -74,7 +90,12 @@ export default function App() {
           <TwentyFortyEight />
         </GameShell>
       ) : (
-        <Home onOpen={openGame} />
+        <>
+          {tab === "play" && <Home onOpen={openGame} />}
+          {tab === "stats" && <Stats />}
+          {tab === "settings" && <Settings />}
+          <TabBar tab={tab} onChange={changeTab} />
+        </>
       )}
     </>
   );

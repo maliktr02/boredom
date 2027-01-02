@@ -8,6 +8,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useGame2048 } from "./store";
 import type { Direction, Tile } from "./logic";
+import { IconButton, IconPlus, IconUndo } from "../../ui/Icons";
 import { motionIsLow } from "../../state/settings";
 import "./2048.css";
 
@@ -182,16 +183,12 @@ export function TwentyFortyEight() {
           <span className="value">{best}</span>
         </span>
         <span className="spacer" />
-        <button onClick={undo} disabled={!previous} aria-label={t("common.undo")}>
-          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
-            <path d="M12.5 8V4.5L6 9l6.5 4.5V11a5 5 0 1 1-5 5H5.5a7 7 0 1 0 7-8z" />
-          </svg>
-        </button>
-        <button onClick={newGame} aria-label={t("common.newGame")}>
-          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-          </svg>
-        </button>
+        <IconButton label={t("common.undo")} onClick={undo} disabled={!previous}>
+          <IconUndo />
+        </IconButton>
+        <IconButton label={t("common.newGame")} onClick={newGame}>
+          <IconPlus />
+        </IconButton>
       </div>
 
       <div

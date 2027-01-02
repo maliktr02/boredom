@@ -12,6 +12,7 @@ import {
   type Tile,
 } from "./logic";
 import { sfx, haptic } from "../../platform/sfx";
+import { statsFor2048 } from "../../state/stats";
 
 export type GameStatus = "playing" | "won" | "lost";
 
@@ -26,6 +27,10 @@ interface GameState extends Snapshot {
   /** merge sources, rendered one extra frame so they visibly slide in */
   dead: Tile[];
   previous: Snapshot | null;
+  /** win overlay was shown; do not re-trigger after "keep playing" */
+  wonShown: boolean;
+  /** this game already counted as one play in stats */
+  counted: boolean;
   move: (dir: Direction) => void;
   keepPlaying: () => void;
   undo: () => void;
@@ -45,6 +50,8 @@ export const useGame2048 = create<GameState>()(
       status: "playing",
       dead: [],
       previous: null,
+      wonShown: false,
+      counted: false,
 
       move: (dir) => {
         const s = get();
@@ -61,11 +68,19 @@ export const useGame2048 = create<GameState>()(
         const best = Math.max(s.best, score);
         const reached2048 = highestTile(alive) >= 2048;
         const status: GameStatus =
-          reached2048 && s.status === "playing"
+          reached2048 && !s.wonShown
             ? "won"
             : hasMoves(alive)
               ? "playing"
               : "lost";
+
+        // one play per game in the stats screen; a win counts as a play too
+        let counted = s.counted;
+        if ((status === "won" || status === "lost") && !counted) {
+          counted = true;
+          if (status === "won") statsFor2048.win(score);
+          else statsFor2048.finish(score);
+        }
 
         set({
           tiles: alive,
@@ -73,6 +88,8 @@ export const useGame2048 = create<GameState>()(
           score,
           best,
           status,
+          counted,
+          wonShown: s.wonShown || status === "won",
           previous: { tiles: s.tiles, score: s.score },
         });
         clearTimeout(clearDead);
@@ -96,7 +113,7 @@ export const useGame2048 = create<GameState>()(
         }
       },
 
-      keepPlaying: () => set({ status: "playing" }),
+      keepPlaying: () => set({ status: "playing", wonShown: true }),
 
       undo: () => {
         const s = get();
@@ -119,6 +136,8 @@ export const useGame2048 = create<GameState>()(
           status: "playing",
           dead: [],
           previous: null,
+          wonShown: false,
+          counted: false,
         });
         sfx("tap");
       },
@@ -150,6 +169,8 @@ export const useGame2048 = create<GameState>()(
                 status,
                 dead: [],
                 previous: null,
+                wonShown: status === "won",
+                counted: status !== "playing",
               } as unknown as GameState,
             };
           } catch {

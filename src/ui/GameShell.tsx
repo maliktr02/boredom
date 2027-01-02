@@ -2,6 +2,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { TransitionOrigin } from "../App";
 import { motionIsLow } from "../state/settings";
+import { IconBack, IconButton } from "./Icons";
+import { sfx } from "../platform/sfx";
 
 interface Props {
   title: string;
@@ -76,11 +78,15 @@ export function GameShell({
   return (
     <div className="app" ref={root}>
       <header className="header">
-        <button className="icon-button" onClick={onBack} aria-label={t("common.back")} title={t("common.back")}>
-          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
-            <path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6z" />
-          </svg>
-        </button>
+        <IconButton
+          label={t("common.back")}
+          onClick={() => {
+            sfx("tap");
+            onBack();
+          }}
+        >
+          <IconBack />
+        </IconButton>
         <div className="spacer" />
         <h1 style={{ fontSize: "1.1rem" }}>{title}</h1>
         <div className="spacer" />

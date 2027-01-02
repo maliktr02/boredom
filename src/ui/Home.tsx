@@ -1,16 +1,15 @@
 import { useTranslation } from "react-i18next";
-import type { GameId, TransitionOrigin } from "../App";
+import type { GameId } from "../App";
 import { Logo } from "../assets/Logo";
+import { GAME_ART } from "./art";
 import { sfx } from "../platform/sfx";
-import {
-  useSettings,
-  type MotionMode,
-  type TextSize,
-  type ThemeMode,
-} from "../state/settings";
-import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
 
-const UPCOMING = ["sudoku", "minesweeper", "chess"] as const;
+const GAMES: { id: string; playable?: GameId }[] = [
+  { id: "2048", playable: "2048" },
+  { id: "sudoku" },
+  { id: "minesweeper" },
+  { id: "chess" },
+];
 
 interface Props {
   onOpen: (game: GameId, origin: DOMRect | null) => void;
@@ -18,23 +17,9 @@ interface Props {
 
 export function Home({ onOpen }: Props) {
   const { t } = useTranslation();
-  const {
-    theme,
-    setTheme,
-    language,
-    setLanguage,
-    textSize,
-    setTextSize,
-    motion,
-    setMotion,
-    sound,
-    setSound,
-    haptics,
-    setHaptics,
-  } = useSettings();
 
   return (
-    <div className="app">
+    <div className="app with-tabbar screen">
       <header className="header">
         <div>
           <Logo variant="wordmark" className="logo" />
@@ -43,129 +28,27 @@ export function Home({ onOpen }: Props) {
       </header>
 
       <main className="game-grid">
-        <button
-          className="game-card"
-          style={{ animationDelay: "0ms" }}
-          onClick={(e) => {
-            sfx("tap");
-            onOpen("2048", e.currentTarget.getBoundingClientRect());
-          }}
-        >
-          <span className="name">{t("game.2048")}</span>
-          <span className="tagline">{t("game.2048.tagline")}</span>
-        </button>
-
-        {UPCOMING.map((key, i) => (
-          <button
-            key={key}
-            className="game-card soon"
-            disabled
-            style={{ animationDelay: `${(i + 1) * 40}ms` }}
-          >
-            <span className="name">{t(`game.${key}`)}</span>
-            <span className="tagline">{t(`game.${key}.tagline`)}</span>
-            <span className="badge">{t("common.soon")}</span>
-          </button>
-        ))}
+        {GAMES.map(({ id, playable }, i) => {
+          const Art = GAME_ART[id];
+          return (
+            <button
+              key={id}
+              className={"game-card" + (playable ? "" : " soon")}
+              disabled={!playable}
+              style={{ animationDelay: `${i * 40}ms` }}
+              onClick={(e) => {
+                if (!playable) return;
+                sfx("tap");
+                onOpen(playable, e.currentTarget.getBoundingClientRect());
+              }}
+            >
+              <Art className="game-art" />
+              <span className="name">{t(`game.${id}.card`)}</span>
+              {!playable && <span className="badge">{t("common.soon")}</span>}
+            </button>
+          );
+        })}
       </main>
-
-      <footer style={{ marginTop: "2rem", display: "grid", gap: "0.6rem" }}>
-        <div className="settings-row">
-          <span className="label">{t("common.theme")}</span>
-          <div className="segmented" role="group">
-            {(["system", "light", "dark"] as ThemeMode[]).map((mode) => (
-              <button
-                key={mode}
-                aria-pressed={theme === mode}
-                onClick={() => setTheme(mode)}
-              >
-                {t(`theme.${mode}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.textSize")}</span>
-          <div className="segmented" role="group">
-            {(["s", "m", "l", "xl"] as TextSize[]).map((size) => (
-              <button
-                key={size}
-                aria-pressed={textSize === size}
-                onClick={() => setTextSize(size)}
-              >
-                {t(`textsize.${size}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.motion")}</span>
-          <div className="segmented" role="group">
-            {(["system", "full", "low"] as MotionMode[]).map((mode) => (
-              <button
-                key={mode}
-                aria-pressed={motion === mode}
-                onClick={() => setMotion(mode)}
-              >
-                {t(`motion.${mode}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.sound")}</span>
-          <div className="segmented" role="group">
-            {[true, false].map((on) => (
-              <button
-                key={String(on)}
-                aria-pressed={sound === on}
-                onClick={() => {
-                  setSound(on);
-                  if (on) sfx("tap");
-                }}
-              >
-                {t(on ? "common.on" : "common.off")}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.haptics")}</span>
-          <div className="segmented" role="group">
-            {[true, false].map((on) => (
-              <button
-                key={String(on)}
-                aria-pressed={haptics === on}
-                onClick={() => setHaptics(on)}
-              >
-                {t(on ? "common.on" : "common.off")}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.language")}</span>
-          <div className="segmented" role="group">
-            {SUPPORTED_LANGUAGES.map((lang: Language) => (
-              <button
-                key={lang}
-                aria-pressed={language === lang}
-                onClick={() => setLanguage(lang)}
-              >
-                {lang.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
-
-// re-exported so App can keep a single import source for the type
-export type { TransitionOrigin };
