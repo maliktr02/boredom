@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Logo } from "../assets/Logo";
 import { useSettings } from "../state/settings";
+import { VERSION_LABEL } from "./About";
 import { sfx } from "../platform/sfx";
 
 /**
- * One-time welcome: sets the tone — offline, no account, no tracking, MIT.
- * Single acknowledge button; language can be changed later in Settings.
+ * Opening screen (one-time): the whole promise in one italic sentence,
+ * a "start" pill, and the version with its codename at the bottom.
  */
 export function Welcome({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
@@ -13,16 +14,10 @@ export function Welcome({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="app welcome screen">
-      <div className="welcome-inner">
-        <Logo variant="wordmark" className="welcome-logo" />
-        <p className="tagline">{t("home.tagline")}</p>
+      <Logo variant="wordmark" className="welcome-logo" />
 
-        <ul className="welcome-points">
-          <li>✓ {t("welcome.offline")}</li>
-          <li>✓ {t("welcome.noAccount")}</li>
-          <li>✓ {t("welcome.noData")}</li>
-          <li>✓ {t("welcome.openSource")}</li>
-        </ul>
+      <div className="welcome-pitch">
+        <p>{t("welcome.pitch")}</p>
       </div>
 
       <div className="welcome-actions">
@@ -37,6 +32,8 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           {t("welcome.start")}
         </button>
       </div>
+
+      <div className="welcome-version">{VERSION_LABEL}</div>
     </div>
   );
 }

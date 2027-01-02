@@ -8,9 +8,42 @@ import {
 } from "../state/settings";
 import { LANGUAGES, type Language } from "../i18n";
 import { BackupCard } from "./BackupCard";
-import { VERSION_LABEL } from "./About";
+import { IconChevronLeft, IconChevronRight } from "./Icons";
 
-export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
+export type AboutSection = "licenses" | "source" | "version" | "devs";
+
+const THEMES: ThemeMode[] = ["system", "light", "dark", "special"];
+const MOTIONS: MotionMode[] = ["system", "full", "low"];
+const SIZES: TextSize[] = ["s", "m", "l", "xl"];
+
+function Toggle({
+  on,
+  onChange,
+  label,
+}: {
+  on: boolean;
+  onChange: (on: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      className="toggle"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => {
+        onChange(!on);
+        sfx("tap");
+      }}
+    />
+  );
+}
+
+export function Settings({
+  onOpenAbout,
+}: {
+  onOpenAbout: (section?: AboutSection) => void;
+}) {
   const { t } = useTranslation();
   const {
     theme,
@@ -27,132 +60,155 @@ export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
     setHaptics,
   } = useSettings();
 
+  // < label > stepper walks: system → each language → system …
+  const options: (Language | "system")[] = [
+    "system",
+    ...LANGUAGES.map((l) => l.code),
+  ];
+  const current = Math.max(0, options.indexOf(language));
+  const nameOf = (code: Language | "system") =>
+    code === "system"
+      ? t("theme.system")
+      : (LANGUAGES.find((l) => l.code === code)?.native ?? code);
+  const step = (dir: 1 | -1) => {
+    const next = options[(current + dir + options.length) % options.length];
+    sfx("tap");
+    setLanguage(next);
+  };
+
   return (
     <div className="app with-tabbar screen">
-      <header className="header">
-        <h1>{t("tab.settings")}</h1>
-      </header>
+      <h1 className="screen-title">{t("tab.settings")}</h1>
 
-      <div className="settings-card">
-        <div className="settings-row">
+      <div className="settings-list">
+        <div className="set-card">
           <span className="label">{t("common.theme")}</span>
-          <div className="segmented" role="group">
-            {(["system", "light", "dark"] as ThemeMode[]).map((mode) => (
+          <span className="grow circle-row">
+            {THEMES.map((mode) => (
               <button
                 key={mode}
+                className="circle-option"
                 aria-pressed={theme === mode}
-                onClick={() => setTheme(mode)}
+                onClick={() => {
+                  sfx("tap");
+                  setTheme(mode);
+                }}
               >
                 {t(`theme.${mode}`)}
               </button>
             ))}
-          </div>
+          </span>
         </div>
 
-        <div className="settings-row">
-          <span className="label">{t("common.textSize")}</span>
-          <div className="segmented" role="group">
-            {(["s", "m", "l", "xl"] as TextSize[]).map((size) => (
-              <button
-                key={size}
-                aria-pressed={textSize === size}
-                onClick={() => setTextSize(size)}
-              >
-                {t(`textsize.${size}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.motion")}</span>
-          <div className="segmented" role="group">
-            {(["system", "full", "low"] as MotionMode[]).map((mode) => (
-              <button
-                key={mode}
-                aria-pressed={motion === mode}
-                onClick={() => setMotion(mode)}
-              >
-                {t(`motion.${mode}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.sound")}</span>
-          <div className="segmented" role="group">
-            {[true, false].map((on) => (
-              <button
-                key={String(on)}
-                aria-pressed={sound === on}
-                onClick={() => {
-                  setSound(on);
-                  if (on) sfx("tap");
-                }}
-              >
-                {t(on ? "common.on" : "common.off")}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row">
-          <span className="label">{t("common.haptics")}</span>
-          <div className="segmented" role="group">
-            {[true, false].map((on) => (
-              <button
-                key={String(on)}
-                aria-pressed={haptics === on}
-                onClick={() => setHaptics(on)}
-              >
-                {t(on ? "common.on" : "common.off")}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="settings-row language-row">
+        <div className="set-card">
           <span className="label">{t("common.language")}</span>
-          <div className="language-grid" role="group">
-            <button
-              className="language-chip"
-              aria-pressed={language === "system"}
-              onClick={() => setLanguage("system")}
-            >
-              {t("theme.system")}
-            </button>
-            {LANGUAGES.map(({ code, native }) => (
+          <span className="grow">
+            <span className="lang-stepper">
               <button
-                key={code}
-                className="language-chip"
-                aria-pressed={language === code}
-                onClick={() => setLanguage(code as Language)}
+                className="stepper-btn"
+                onClick={() => step(-1)}
+                aria-label={t("common.prev")}
               >
-                {native}
+                <IconChevronLeft />
               </button>
-            ))}
+              <span className="lang-name">{nameOf(options[current])}</span>
+              <button
+                className="stepper-btn"
+                onClick={() => step(1)}
+                aria-label={t("common.next")}
+              >
+                <IconChevronRight />
+              </button>
+            </span>
+          </span>
+        </div>
+
+        <div className="mini-grid">
+          <div className="opt-card">
+            <span className="label">{t("common.sound")}</span>
+            <span className="grow">
+              <Toggle
+                on={sound}
+                onChange={setSound}
+                label={t("common.sound")}
+              />
+            </span>
           </div>
+
+          <div className="opt-card">
+            <span className="label">{t("common.motion")}</span>
+            <span className="grow">
+              <span className="segmented" role="group">
+                {MOTIONS.map((mode) => (
+                  <button
+                    key={mode}
+                    aria-pressed={motion === mode}
+                    onClick={() => setMotion(mode)}
+                  >
+                    {t(`motion.${mode}`)}
+                  </button>
+                ))}
+              </span>
+            </span>
+          </div>
+
+          <div className="opt-card">
+            <span className="label">{t("common.textSize")}</span>
+            <span className="grow">
+              <span className="segmented" role="group">
+                {SIZES.map((size) => (
+                  <button
+                    key={size}
+                    aria-pressed={textSize === size}
+                    onClick={() => setTextSize(size)}
+                  >
+                    {t(`textsize.${size}`)}
+                  </button>
+                ))}
+              </span>
+            </span>
+          </div>
+
+          <div className="opt-card">
+            <span className="label">{t("common.haptics")}</span>
+            <span className="grow">
+              <Toggle
+                on={haptics}
+                onChange={setHaptics}
+                label={t("common.haptics")}
+              />
+            </span>
+          </div>
+        </div>
+
+        <BackupCard />
+
+        <div className="set-card">
+          <span className="label">{t("about.title")}</span>
+          <span className="grow">
+            <span className="pill-grid">
+              <button
+                className="pill-btn"
+                onClick={() => onOpenAbout("licenses")}
+              >
+                {t("about.thirdParty")}
+              </button>
+              <button className="pill-btn" onClick={() => onOpenAbout("source")}>
+                {t("about.source")}
+              </button>
+              <button
+                className="pill-btn"
+                onClick={() => onOpenAbout("version")}
+              >
+                {t("about.version")}
+              </button>
+              <button className="pill-btn" onClick={() => onOpenAbout("devs")}>
+                {t("about.devs")}
+              </button>
+            </span>
+          </span>
         </div>
       </div>
-
-      <BackupCard />
-
-      <button className="about-entry card" onClick={onOpenAbout}>
-        <span className="about-mark">
-          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z" />
-          </svg>
-        </span>
-        <span className="name">{t("about.title")}</span>
-        <span className="spacer" />
-        <span className="muted">MIT · {VERSION_LABEL}</span>
-        <span className="chevron">
-          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
-            <path d="M8.6 4.6 16 12l-7.4 7.4L10 20.8 18.8 12 10 3.2z" />
-          </svg>
-        </span>
-      </button>
     </div>
   );
 }

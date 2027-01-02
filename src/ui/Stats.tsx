@@ -10,9 +10,7 @@ export function Stats() {
 
   return (
     <div className="app with-tabbar screen">
-      <header className="header">
-        <h1>{t("tab.stats")}</h1>
-      </header>
+      <h1 className="screen-title">{t("tab.stats")}</h1>
 
       {!hasAny && (
         <div className="stats-empty">
@@ -27,20 +25,19 @@ export function Stats() {
           const Art = GAME_ART[key];
           return (
             <div key={key} className="stats-row card">
-              <Art className="stats-art" />
-              <span className="name">{t(`game.${key}.card`)}</span>
-              <span className="spacer" />
-              <span className="stat">
+              <span className="stats-id">
+                <span className="game-thumb">
+                  <Art className="game-art" />
+                </span>
+                <span className="name">{t(`game.${key}.card`)}</span>
+              </span>
+              <span className="stats-nums">
                 <span className="label">{t("stats.plays")}</span>
                 <span className="value">{st?.plays ?? 0}</span>
-              </span>
-              <span className="stat">
-                <span className="label">{t("stats.best")}</span>
-                <span className="value">{st?.best ?? 0}</span>
-              </span>
-              <span className="stat">
                 <span className="label">{t("stats.wins")}</span>
                 <span className="value">{st?.wins ?? 0}</span>
+                <span className="label">{t("stats.best")}</span>
+                <span className="value">{st?.best ?? 0}</span>
               </span>
             </div>
           );

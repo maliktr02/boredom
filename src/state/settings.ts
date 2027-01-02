@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { setLanguage, type Language } from "../i18n";
 
-export type ThemeMode = "system" | "light" | "dark";
+export type ThemeMode = "system" | "light" | "dark" | "special";
 export type TextSize = "s" | "m" | "l" | "xl";
 export type MotionMode = "system" | "full" | "low";
 const TEXT_SCALE: Record<TextSize, number> = { s: 0.85, m: 1, l: 1.15, xl: 1.3 };
@@ -60,18 +60,27 @@ export const useSettings = create<SettingsState>()(
 );
 
 export function resolveTheme(mode: ThemeMode): "light" | "dark" {
-  if (mode !== "system") return mode;
+  if (mode === "light" || mode === "dark") return mode;
+  // "special" is dark with an AMOLED token override; "system" asks the OS
+  if (mode === "special") return "dark";
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
 }
 
 export function applyTheme() {
-  const resolved = resolveTheme(useSettings.getState().theme);
-  document.documentElement.dataset.theme = resolved;
+  const mode = useSettings.getState().theme;
+  const resolved = resolveTheme(mode);
+  const root = document.documentElement;
+  root.dataset.theme = resolved;
+  if (mode === "special") root.dataset.variant = "amoled";
+  else delete root.dataset.variant;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta)
-    meta.setAttribute("content", resolved === "dark" ? "#1e2126" : "#e7e2d8");
+    meta.setAttribute(
+      "content",
+      resolved === "dark" ? (mode === "special" ? "#000000" : "#1e2126") : "#e7e2d8",
+    );
 }
 
 export function applyTextSize() {

@@ -657,6 +657,20 @@ const PACKS = {
 // welcome — see CONTRIBUTING.md).
 const EXTRA = {
   en: {
+    // M7 — new-UI keys (English fallback for languages without a curation yet)
+    "welcome.pitch":
+      "no internet needed — one download, always with you. no account, no sign-up. your data is never collected. open source.",
+    "theme.special": "Special",
+    "common.prev": "Previous",
+    "common.next": "Next",
+    "about.version": "Version",
+    "about.devs": "Developers",
+    "about.contributors": "Contributors",
+    "about.devBuild": "development build",
+    "game.mahjong": "Mahjong",
+    "game.mahjong.card": "Mahjong",
+    "game.battleship": "Battleship",
+    "game.battleship.card": "Battleship",
     "backup.title": "Backup",
     "backup.note":
       "Your progress lives only on this device. System backup covers it automatically, or keep a copy in your Documents folder.",
@@ -667,6 +681,19 @@ const EXTRA = {
     "backup.failed": "Something went wrong",
   },
   tr: {
+    "welcome.pitch":
+      "internet gerekmez — tek indirme, her zaman yanında. hesap yok, üyelik yok. verilerin asla toplanmaz. açık kaynak.",
+    "theme.special": "Özel",
+    "common.prev": "Önceki",
+    "common.next": "Sonraki",
+    "about.version": "Sürüm",
+    "about.devs": "Geliştiriciler",
+    "about.contributors": "Katkıda bulunanlar",
+    "about.devBuild": "geliştirme derlemesi",
+    "game.mahjong": "Mahjong",
+    "game.mahjong.card": "Mahjong",
+    "game.battleship": "Amiral Battı",
+    "game.battleship.card": "Amiral Battı",
     "backup.title": "Yedek",
     "backup.note":
       "İlerlemen sadece bu cihazda durur. Sistem yedeği otomatik kapsar; istersen Belgeler klasörüne bir kopya alabilirsin.",
@@ -677,6 +704,19 @@ const EXTRA = {
     "backup.failed": "Bir şey ters gitti",
   },
   de: {
+    "welcome.pitch":
+      "ohne Internet — ein Download, immer dabei. kein Konto, keine Anmeldung. deine Daten werden nie erfasst. Open Source.",
+    "theme.special": "Spezial",
+    "common.prev": "Zurück",
+    "common.next": "Weiter",
+    "about.version": "Version",
+    "about.devs": "Entwickler",
+    "about.contributors": "Mitwirkende",
+    "about.devBuild": "Entwicklungsversion",
+    "game.mahjong": "Mahjong",
+    "game.mahjong.card": "Mahjong",
+    "game.battleship": "Schiffe versenken",
+    "game.battleship.card": "Schiffe",
     "backup.title": "Sicherung",
     "backup.note":
       "Dein Fortschritt bleibt nur auf diesem Gerät. Die Systemsicherung erledigt das automatisch — oder speichere eine Kopie im Ordner „Dokumente“.",
@@ -687,6 +727,19 @@ const EXTRA = {
     "backup.failed": "Etwas ist schiefgelaufen",
   },
   es: {
+    "welcome.pitch":
+      "sin internet — una descarga, siempre contigo. sin cuentas ni registros. tus datos nunca se recogen. código abierto.",
+    "theme.special": "Especial",
+    "common.prev": "Anterior",
+    "common.next": "Siguiente",
+    "about.version": "Versión",
+    "about.devs": "Desarrolladores",
+    "about.contributors": "Colaboradores",
+    "about.devBuild": "versión de desarrollo",
+    "game.mahjong": "Mahjong",
+    "game.mahjong.card": "Mahjong",
+    "game.battleship": "Hundir la flota",
+    "game.battleship.card": "Flota",
     "backup.title": "Copia de seguridad",
     "backup.note":
       "Tu progreso vive solo en este dispositivo. La copia del sistema la cubre automáticamente, o guarda una copia en la carpeta Documentos.",
@@ -697,6 +750,19 @@ const EXTRA = {
     "backup.failed": "Algo salió mal",
   },
   ru: {
+    "welcome.pitch":
+      "без интернета — одно скачивание, всегда с вами. без аккаунта и регистрации. ваши данные никогда не собираются. открытый код.",
+    "theme.special": "Особая",
+    "common.prev": "Назад",
+    "common.next": "Далее",
+    "about.version": "Версия",
+    "about.devs": "Разработчики",
+    "about.contributors": "Участники",
+    "about.devBuild": "версия для разработки",
+    "game.mahjong": "Маджонг",
+    "game.mahjong.card": "Маджонг",
+    "game.battleship": "Морской бой",
+    "game.battleship.card": "Морской бой",
     "backup.title": "Резервная копия",
     "backup.note":
       "Прогресс хранится только на этом устройстве. Системное резервное копирование покрывает его автоматически, либо сохраните копию в папке «Документы».",

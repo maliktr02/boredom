@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "../assets/Logo";
 import { IconButton, IconBack } from "./Icons";
 import { OSS_LICENSES } from "../generated/licenses";
 import { getCrashLog, clearCrashLog } from "../debug/errorOverlay";
 import donations from "../data/donations.json";
+import type { AboutSection } from "./Settings";
 
 const REPO_URL = "https://github.com/maliktr02/boredom";
+const DEV_URL = "https://github.com/maliktr02";
 
 interface Donations {
   githubSponsors?: string;
@@ -23,19 +25,39 @@ const SUPPORT: { label: string; url: string }[] = [
 ].filter((l) => l.url);
 const CRYPTO = links.crypto ?? [];
 
-/** "dev" until the first release, then "x.y.z" (repo-root `version` file). */
+/** `v1.0.0 'Sloth'` once released, "dev" until then (repo-root `version`). */
 export const VERSION_LABEL =
-  __APP_VERSION__ === "dev" ? "dev" : `v${__APP_VERSION__}`;
+  __APP_VERSION__ === "dev"
+    ? "dev"
+    : __APP_CODENAME__
+      ? `v${__APP_VERSION__} '${__APP_CODENAME__}'`
+      : `v${__APP_VERSION__}`;
 
 const MIT = `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.`;
 
-export function About({ onBack }: { onBack: () => void }) {
+export function About({
+  onBack,
+  initialSection,
+}: {
+  onBack: () => void;
+  initialSection?: AboutSection;
+}) {
   const { t } = useTranslation();
-  const [showLicenses, setShowLicenses] = useState(false);
+  const [showLicenses, setShowLicenses] = useState(
+    initialSection === "licenses",
+  );
   const [showCrash, setShowCrash] = useState(false);
   const crashes = getCrashLog();
+
+  // deep-link from the settings pills: jump to the requested section
+  useEffect(() => {
+    if (initialSection)
+      document
+        .getElementById(`about-${initialSection}`)
+        ?.scrollIntoView({ block: "start" });
+  }, [initialSection]);
 
   return (
     <div className="app screen">
@@ -60,7 +82,7 @@ export function About({ onBack }: { onBack: () => void }) {
         <span className="chip">{t("about.offline")}</span>
       </div>
 
-      <section className="card about-section">
+      <section id="about-licenses" className="card about-section">
         <h2>{t("about.license")}</h2>
         <p className="about-mit">
           MIT © 2027 maliktr02 — {MIT}
@@ -99,7 +121,25 @@ export function About({ onBack }: { onBack: () => void }) {
         </section>
       )}
 
-      <section className="card about-section">
+      <section id="about-version" className="card about-section">
+        <h2>{t("about.version")}</h2>
+        <p className="about-mit">
+          {VERSION_LABEL}
+          {__APP_VERSION__ === "dev" ? ` · ${t("about.devBuild")}` : ""}
+        </p>
+      </section>
+
+      <section id="about-devs" className="card about-section">
+        <h2>{t("about.devs")}</h2>
+        <a href={DEV_URL} target="_blank" rel="noopener">
+          maliktr02
+        </a>
+        <a href={`${REPO_URL}/graphs/contributors`} target="_blank" rel="noopener">
+          {t("about.contributors")}
+        </a>
+      </section>
+
+      <section id="about-source" className="card about-section">
         <h2>{t("about.source")}</h2>
         <a href={REPO_URL} target="_blank" rel="noopener">
           {REPO_URL.replace("https://", "")}

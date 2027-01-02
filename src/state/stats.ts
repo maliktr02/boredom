@@ -2,7 +2,14 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 /** Which catalogue keys appear on the stats screen (playable + soon). */
-export const STAT_KEYS = ["2048", "sudoku", "minesweeper", "chess"] as const;
+export const STAT_KEYS = [
+  "2048",
+  "sudoku",
+  "minesweeper",
+  "chess",
+  "mahjong",
+  "battleship",
+] as const;
 export type StatKey = (typeof STAT_KEYS)[number] | (string & {});
 
 export interface GameStats {

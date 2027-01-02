@@ -30,40 +30,41 @@ export function BackupCard() {
   };
 
   return (
-    <section className="card backup-card">
-      <h2>{t("backup.title")}</h2>
-      <p className="muted">{t("backup.note")}</p>
-      <div className="segmented" role="group">
-        <button
-          disabled={status === "busy"}
-          onClick={() =>
-            run(async () => {
-              if (isNative()) await exportBackup(true);
-              else await exportBackupWeb();
-              return t("backup.exported");
-            })
-          }
-        >
-          {t("backup.export")}
-        </button>
-        <button
-          disabled={status === "busy" || !isNative()}
-          title={isNative() ? undefined : t("backup.note")}
-          onClick={() =>
-            run(async () => {
-              const { keys } = await importBackup();
-              // settings/stats stores read localStorage on next cold start;
-              // reloading is the simplest consistent apply.
-              window.location.reload();
-              return t("backup.imported", { count: keys });
-            })
-          }
-        >
-          {t("backup.import")}
-        </button>
-      </div>
+    <div className="set-card backup-card">
+      <span className="label">{t("backup.title")}</span>
+      <span className="grow">
+        <span className="pill-grid">
+          <button
+            className="pill-btn"
+            disabled={status === "busy" || !isNative()}
+            onClick={() =>
+              run(async () => {
+                const { keys } = await importBackup();
+                // stores read localStorage on cold start; reload applies all
+                window.location.reload();
+                return t("backup.imported", { count: keys });
+              })
+            }
+          >
+            {t("backup.import")}
+          </button>
+          <button
+            className="pill-btn"
+            disabled={status === "busy"}
+            onClick={() =>
+              run(async () => {
+                if (isNative()) await exportBackup(true);
+                else await exportBackupWeb();
+                return t("backup.exported");
+              })
+            }
+          >
+            {t("backup.export")}
+          </button>
+        </span>
+      </span>
       {status === "ok" && <p className="backup-msg ok">{message}</p>}
       {status === "error" && <p className="backup-msg err">{message}</p>}
-    </section>
+    </div>
   );
 }

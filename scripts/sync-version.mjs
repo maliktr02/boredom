@@ -9,7 +9,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
  * long as each component stays under 1000.
  */
 const raw = existsSync("version") ? readFileSync("version", "utf8").trim() : "";
-const m = raw.match(/^(\d+)\.(\d+)\.(\d+)$/);
+// "1.0.0" or "1.0.0 Sloth" (codename ignored here; the app shows it)
+const m = raw.match(/^(\d+)\.(\d+)\.(\d+)(?:\s|$)/);
 if (!m) {
   console.log(`version file is "${raw || "(empty)"}" — gradle keeps its defaults`);
   process.exit(0);

@@ -4,6 +4,7 @@ import { Home } from "./ui/Home";
 import { Stats } from "./ui/Stats";
 import { Settings } from "./ui/Settings";
 import { About } from "./ui/About";
+import type { AboutSection } from "./ui/Settings";
 import { Welcome } from "./ui/Welcome";
 import { GameShell } from "./ui/GameShell";
 import { BootSplash } from "./ui/BootSplash";
@@ -29,6 +30,7 @@ export default function App() {
   const [origin, setOrigin] = useState<TransitionOrigin | null>(null);
   const [exiting, setExiting] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [aboutSection, setAboutSection] = useState<AboutSection | undefined>();
   const welcomeSeen = useSettings((s) => s.welcomeSeen);
   const { t } = useTranslation();
 
@@ -102,12 +104,22 @@ export default function App() {
           <TwentyFortyEight />
         </GameShell>
       ) : aboutOpen ? (
-        <About onBack={() => setAboutOpen(false)} />
+        <About
+          onBack={() => setAboutOpen(false)}
+          initialSection={aboutSection}
+        />
       ) : (
         <>
           {tab === "play" && <Home onOpen={openGame} />}
           {tab === "stats" && <Stats />}
-          {tab === "settings" && <Settings onOpenAbout={() => setAboutOpen(true)} />}
+          {tab === "settings" && (
+            <Settings
+              onOpenAbout={(section) => {
+                setAboutSection(section);
+                setAboutOpen(true);
+              }}
+            />
+          )}
           <TabBar tab={tab} onChange={changeTab} />
         </>
       )}
