@@ -99,5 +99,7 @@
   "color.violet": "Μωβ",
   "color.green": "Πράσινο",
   "color.amber": "Κεχριμπαρί",
-  "color.rose": "Ροζ"
+  "color.rose": "Ροζ",
+  "game.minesweeper.win": "Το πεδίο εκκαθαρίστηκε!",
+  "game.minesweeper.flagHint": "Παρατεταμένο πάτημα για σημαία"
 }

@@ -99,5 +99,7 @@
   "color.violet": "جامنی",
   "color.green": "سبز",
   "color.amber": "عنبری",
-  "color.rose": "گلابی"
+  "color.rose": "گلابی",
+  "game.minesweeper.win": "تمام مائن صاف ہو گئیں!",
+  "game.minesweeper.flagHint": "نشان کے لیے دبا کر رکھیں"
 }

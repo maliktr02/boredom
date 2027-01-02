@@ -99,5 +99,7 @@
   "color.violet": "बैंगनी",
   "color.green": "हरा",
   "color.amber": "एम्बर",
-  "color.rose": "गुलाबी"
+  "color.rose": "गुलाबी",
+  "game.minesweeper.win": "सभी माइन साफ़ हो गए!",
+  "game.minesweeper.flagHint": "फ़्लैग लगाने के लिए दबाकर रखें"
 }

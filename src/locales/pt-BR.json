@@ -99,5 +99,7 @@
   "color.violet": "Violeta",
   "color.green": "Verde",
   "color.amber": "Âmbar",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Campo limpo!",
+  "game.minesweeper.flagHint": "Segure para marcar"
 }

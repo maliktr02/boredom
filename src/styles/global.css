@@ -1112,6 +1112,12 @@ button:disabled {
   background: color-mix(in srgb, var(--fg) 10%, transparent);
 }
 
+/* toggle-style button in its pressed state (flag mode etc.) */
+.icon-button.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
 /* long-press tooltip bubble (touch); desktop gets the native title tip */
 .tip {
   position: absolute;

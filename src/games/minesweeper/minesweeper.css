@@ -1,0 +1,168 @@
+/* ============================================================ minesweeper */
+.ms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ms-sizes {
+  align-self: center;
+}
+
+.ms-sizes button {
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  min-block-size: 1.2em;
+}
+
+.ms-board {
+  --cell-radius: 0.45rem;
+  --ms-flag: #b3541e;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: clamp(2px, 0.9vmin, 5px);
+  padding: clamp(4px, 1.4vmin, 8px);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  max-inline-size: min(100%, 92vw);
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-theme="dark"] .ms-board {
+  --ms-flag: #e08a4f;
+}
+
+.ms-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--cell-radius);
+  background: var(--surface-4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  color: var(--fg);
+  font-weight: 800;
+  font-size: calc(1.35rem * (8 / var(--n)));
+  line-height: 1;
+  touch-action: manipulation;
+  /* keep the long-press from opening the WebView context menu */
+  -webkit-touch-callout: none;
+}
+
+[data-theme="dark"] .ms-cell {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.ms-cell:active:not(.open) {
+  background: var(--surface-3);
+}
+
+.ms-cell.open {
+  background: var(--surface-1);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* flagged / mine icons — sized in em so they scale with the board font */
+.ms-cell .icon {
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--ms-flag);
+}
+
+/* wrong flag after a loss: crossed out */
+.ms-cell.wrong {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface-1));
+}
+
+.ms-cell.wrong .icon {
+  color: var(--danger);
+  opacity: 0.85;
+}
+
+.ms-cell.wrong::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: 50%;
+  border-block-start: 2px solid var(--danger);
+  rotate: -45deg;
+}
+
+/* the mine you stepped on */
+.ms-cell.boom {
+  background: color-mix(in srgb, var(--danger) 26%, var(--surface-1));
+}
+
+.ms-cell.boom .icon {
+  color: var(--fg);
+}
+
+/* classic number hues — fixed regardless of accent, tuned for both themes */
+.ms-cell[data-n="1"] { color: #3a6ea8; }
+.ms-cell[data-n="2"] { color: #4c7a46; }
+.ms-cell[data-n="3"] { color: #b3423c; }
+.ms-cell[data-n="4"] { color: #6b5b95; }
+.ms-cell[data-n="5"] { color: #97682d; }
+.ms-cell[data-n="6"] { color: #2f6f6a; }
+.ms-cell[data-n="7"] { color: #454b52; }
+.ms-cell[data-n="8"] { color: #7c828a; }
+
+[data-theme="dark"] .ms-cell[data-n="1"] { color: #7fb3e3; }
+[data-theme="dark"] .ms-cell[data-n="2"] { color: #93c68d; }
+[data-theme="dark"] .ms-cell[data-n="3"] { color: #e58a83; }
+[data-theme="dark"] .ms-cell[data-n="4"] { color: #b3a4e0; }
+[data-theme="dark"] .ms-cell[data-n="5"] { color: #dcae63; }
+[data-theme="dark"] .ms-cell[data-n="6"] { color: #6fb5ac; }
+[data-theme="dark"] .ms-cell[data-n="7"] { color: #b9c0c9; }
+[data-theme="dark"] .ms-cell[data-n="8"] { color: #8b939c; }
+
+/* newly opened cells pop in (killed globally under low motion) */
+.ms-cell.pop {
+  animation: ms-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ms-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+/* defeat: short damped shudder, same feel as the 2048 board */
+.ms-board.lost {
+  animation: ms-shudder 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes ms-shudder {
+  12% {
+    transform: translateX(-6px) rotate(-0.4deg);
+  }
+  28% {
+    transform: translateX(5px) rotate(0.3deg);
+  }
+  46% {
+    transform: translateX(-4px);
+  }
+  64% {
+    transform: translateX(3px);
+  }
+  82% {
+    transform: translateX(-1px);
+  }
+}
+
+/* the overlay comes from the shared game styles; keep the board square */
+.ms-board .overlay {
+  overflow: hidden;
+}

@@ -98,5 +98,7 @@
   "color.violet": "Binafsha",
   "color.green": "Yashil",
   "color.amber": "Kehribar",
-  "color.rose": "Pushti"
+  "color.rose": "Pushti",
+  "game.minesweeper.win": "Barcha minalar tozalandi!",
+  "game.minesweeper.flagHint": "Belgilash uchun bosib turing"
 }

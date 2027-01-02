@@ -99,5 +99,7 @@
   "color.violet": "Violet",
   "color.green": "Vert",
   "color.amber": "Ambre",
-  "color.rose": "Rose"
+  "color.rose": "Rose",
+  "game.minesweeper.win": "Toutes les mines sont dégagées !",
+  "game.minesweeper.flagHint": "Appui long pour marquer"
 }

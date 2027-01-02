@@ -99,5 +99,7 @@
   "color.violet": "Viola",
   "color.green": "Verde",
   "color.amber": "Ambra",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Tutte le mine liberate!",
+  "game.minesweeper.flagHint": "Tieni premuto per la bandierina"
 }

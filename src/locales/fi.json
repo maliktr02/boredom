@@ -99,5 +99,7 @@
   "color.violet": "Violetti",
   "color.green": "Vihreä",
   "color.amber": "Meripihka",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Kaikki miinat raivattu!",
+  "game.minesweeper.flagHint": "Paina pitkään asettaaksesi lipun"
 }

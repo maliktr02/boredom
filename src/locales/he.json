@@ -99,5 +99,7 @@
   "color.violet": "סגול",
   "color.green": "ירוק",
   "color.amber": "ענבר",
-  "color.rose": "ורוד"
+  "color.rose": "ורוד",
+  "game.minesweeper.win": "כל המוקשים פונו!",
+  "game.minesweeper.flagHint": "לחיצה ארוכה לדגל"
 }

@@ -98,5 +98,7 @@
   "color.violet": "ม่วง",
   "color.green": "เขียว",
   "color.amber": "อำพัน",
-  "color.rose": "ชมพู"
+  "color.rose": "ชมพู",
+  "game.minesweeper.win": "กวาดล้างทุ่นระเบิดหมดแล้ว!",
+  "game.minesweeper.flagHint": "กดค้างเพื่อปักธง"
 }

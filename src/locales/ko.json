@@ -98,5 +98,7 @@
   "color.violet": "보라",
   "color.green": "초록",
   "color.amber": "호박색",
-  "color.rose": "로즈"
+  "color.rose": "로즈",
+  "game.minesweeper.win": "모든 지뢰 제거 완료!",
+  "game.minesweeper.flagHint": "길게 눌러 깃발"
 }

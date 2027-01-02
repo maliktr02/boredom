@@ -98,5 +98,7 @@
   "color.violet": "Bənövşəyi",
   "color.green": "Yaşıl",
   "color.amber": "Kəhrəba",
-  "color.rose": "Çəhrayı"
+  "color.rose": "Çəhrayı",
+  "game.minesweeper.win": "Bütün minalar təmizləndi!",
+  "game.minesweeper.flagHint": "Bayraq qoymaq üçün basılı saxla"
 }

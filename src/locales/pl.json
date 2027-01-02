@@ -101,5 +101,7 @@
   "color.violet": "Fioletowy",
   "color.green": "Zielony",
   "color.amber": "Bursztynowy",
-  "color.rose": "Różowy"
+  "color.rose": "Różowy",
+  "game.minesweeper.win": "Wszystkie miny oznaczone!",
+  "game.minesweeper.flagHint": "Przytrzymaj, aby postawić flagę"
 }

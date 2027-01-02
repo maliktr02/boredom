@@ -99,5 +99,7 @@
   "color.violet": "Morat",
   "color.green": "Verd",
   "color.amber": "Ambre",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Totes les mines desactivades!",
+  "game.minesweeper.flagHint": "Premeu llarg per marcar"
 }

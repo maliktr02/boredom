@@ -98,5 +98,7 @@
   "color.violet": "Mor",
   "color.green": "Yeşil",
   "color.amber": "Kehribar",
-  "color.rose": "Gül"
+  "color.rose": "Gül",
+  "game.minesweeper.win": "Mayınlar temizlendi!",
+  "game.minesweeper.flagHint": "İşaretlemek için basılı tut"
 }

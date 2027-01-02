@@ -100,5 +100,7 @@
   "color.violet": "Violet",
   "color.green": "Verde",
   "color.amber": "Chihlimbar",
-  "color.rose": "Roz"
+  "color.rose": "Roz",
+  "game.minesweeper.win": "Toate minele au fost eliminate!",
+  "game.minesweeper.flagHint": "Apasă lung pentru drapel"
 }

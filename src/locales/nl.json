@@ -99,5 +99,7 @@
   "color.violet": "Violet",
   "color.green": "Groen",
   "color.amber": "Amber",
-  "color.rose": "Roos"
+  "color.rose": "Roos",
+  "game.minesweeper.win": "Alle mijnen opgeruimd!",
+  "game.minesweeper.flagHint": "Houd ingedrukt om te vlaggen"
 }

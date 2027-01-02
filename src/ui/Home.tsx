@@ -6,8 +6,8 @@ import { sfx } from "../platform/sfx";
 /* All shipped games; future entries appear here as they become playable. */
 const GAMES: { id: string; playable?: GameId }[] = [
   { id: "2048", playable: "2048" },
+  { id: "minesweeper", playable: "minesweeper" },
   { id: "sudoku" },
-  { id: "minesweeper" },
   { id: "chess" },
   { id: "mahjong" },
   { id: "battleship" },

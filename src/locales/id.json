@@ -98,5 +98,7 @@
   "color.violet": "Ungu",
   "color.green": "Hijau",
   "color.amber": "Amber",
-  "color.rose": "Mawar"
+  "color.rose": "Mawar",
+  "game.minesweeper.win": "Semua ranjau dibersihkan!",
+  "game.minesweeper.flagHint": "Tahan untuk menandai"
 }

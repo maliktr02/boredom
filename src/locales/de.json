@@ -99,5 +99,7 @@
   "color.violet": "Violett",
   "color.green": "Grün",
   "color.amber": "Bernstein",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Feld geräumt!",
+  "game.minesweeper.flagHint": "Zum Flaggen gedrückt halten"
 }

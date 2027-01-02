@@ -98,5 +98,7 @@
   "color.violet": "Tím",
   "color.green": "Xanh lục",
   "color.amber": "Hổ phách",
-  "color.rose": "Hồng"
+  "color.rose": "Hồng",
+  "game.minesweeper.win": "Đã gỡ hết mìn!",
+  "game.minesweeper.flagHint": "Nhấn giữ để cắm cờ"
 }

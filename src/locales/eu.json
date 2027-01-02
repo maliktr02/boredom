@@ -99,5 +99,7 @@
   "color.violet": "Morea",
   "color.green": "Berdea",
   "color.amber": "Anbar",
-  "color.rose": "Arrosa"
+  "color.rose": "Arrosa",
+  "game.minesweeper.win": "Mine guztiak garbitu dira!",
+  "game.minesweeper.flagHint": "Eduki sakatuta banderako"
 }

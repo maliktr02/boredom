@@ -98,5 +98,7 @@
   "color.violet": "Күлгін",
   "color.green": "Жасыл",
   "color.amber": "Кәмір",
-  "color.rose": "Қызғылт"
+  "color.rose": "Қызғылт",
+  "game.minesweeper.win": "Барлық миналар залалсызданды!",
+  "game.minesweeper.flagHint": "Белгі қою үшін басып тұрыңыз"
 }

@@ -100,5 +100,7 @@
   "color.violet": "Ljubičasta",
   "color.green": "Zelena",
   "color.amber": "Ćilibarna",
-  "color.rose": "Ružičasta"
+  "color.rose": "Ružičasta",
+  "game.minesweeper.win": "Sve mine su očišćene!",
+  "game.minesweeper.flagHint": "Dugo pritisni za zastavicu"
 }

@@ -102,5 +102,7 @@
   "color.violet": "بنفسجي",
   "color.green": "أخضر",
   "color.amber": "عنبري",
-  "color.rose": "وردي"
+  "color.rose": "وردي",
+  "game.minesweeper.win": "تم تنظيف كل الألغام!",
+  "game.minesweeper.flagHint": "اضغط مطولًا لوضع علم"
 }

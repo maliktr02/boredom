@@ -98,5 +98,7 @@
   "color.violet": "بنفش",
   "color.green": "سبز",
   "color.amber": "کهربایی",
-  "color.rose": "صورتی"
+  "color.rose": "صورتی",
+  "game.minesweeper.win": "همه مین‌ها پاک شدند!",
+  "game.minesweeper.flagHint": "برای پرچم نگه دارید"
 }

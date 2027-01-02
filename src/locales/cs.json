@@ -100,5 +100,7 @@
   "color.violet": "Fialová",
   "color.green": "Zelená",
   "color.amber": "Jantarová",
-  "color.rose": "Růžová"
+  "color.rose": "Růžová",
+  "game.minesweeper.win": "Všechny miny vyčistěny!",
+  "game.minesweeper.flagHint": "Dlouhým stiskem položíte vlajku"
 }

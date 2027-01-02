@@ -101,5 +101,7 @@
   "color.violet": "Фиолетовый",
   "color.green": "Зелёный",
   "color.amber": "Янтарный",
-  "color.rose": "Розовый"
+  "color.rose": "Розовый",
+  "game.minesweeper.win": "Все мины обезврежены!",
+  "game.minesweeper.flagHint": "Удерживайте, чтобы поставить флажок"
 }

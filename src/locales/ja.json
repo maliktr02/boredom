@@ -98,5 +98,7 @@
   "color.violet": "紫",
   "color.green": "緑",
   "color.amber": "琥珀",
-  "color.rose": "ローズ"
+  "color.rose": "ローズ",
+  "game.minesweeper.win": "すべての地雷を除去した！",
+  "game.minesweeper.flagHint": "長押しでフラグ"
 }

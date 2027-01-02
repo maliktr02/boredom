@@ -99,5 +99,7 @@
   "color.violet": "Fiolett",
   "color.green": "Grønn",
   "color.amber": "Rav",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Alle miner er ryddet!",
+  "game.minesweeper.flagHint": "Trykk lenge for å flagge"
 }

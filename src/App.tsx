@@ -10,12 +10,13 @@ import { GameShell } from "./ui/GameShell";
 import { BootSplash } from "./ui/BootSplash";
 import { TabBar, type Tab } from "./ui/Icons";
 import { TwentyFortyEight } from "./games/2048/TwentyFortyEight";
+import { Minesweeper } from "./games/minesweeper/Minesweeper";
 import { platform } from "./platform/bridge";
 import { sfx } from "./platform/sfx";
 import { animateSlideIn } from "./ui/motion";
 import { useSettings, motionIsLow } from "./state/settings";
 
-export type GameId = "2048";
+export type GameId = "2048" | "minesweeper";
 
 /** Viewport-space rect of the card a game was opened from, used for the
  *  enter/exit shared-element (FLIP) transition. */
@@ -123,6 +124,16 @@ export default function App() {
           onExited={finishClose}
         >
           <TwentyFortyEight />
+        </GameShell>
+      ) : game === "minesweeper" ? (
+        <GameShell
+          title={t("game.minesweeper")}
+          origin={origin}
+          exiting={exiting}
+          onBack={requestClose}
+          onExited={finishClose}
+        >
+          <Minesweeper />
         </GameShell>
       ) : aboutOpen ? (
         <About

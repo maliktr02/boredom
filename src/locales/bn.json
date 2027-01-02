@@ -99,5 +99,7 @@
   "color.violet": "বেগুনি",
   "color.green": "সবুজ",
   "color.amber": "অ্যাম্বার",
-  "color.rose": "গোলাপি"
+  "color.rose": "গোলাপি",
+  "game.minesweeper.win": "সমস্ত মাইন সরানো হলো!",
+  "game.minesweeper.flagHint": "পতাকার জন্য চেপে ধরুন"
 }

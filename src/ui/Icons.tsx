@@ -3,12 +3,15 @@ import { useTranslation } from "react-i18next";
 import {
   Add,
   ArrowLeft,
+  Bomb,
   ChartBar,
   ChevronLeft,
   ChevronRight,
+  Flag,
   Gear,
   Play,
   RotateLeft,
+  Timer,
   Undo,
 } from "reicon-react";
 
@@ -46,6 +49,15 @@ export function IconRedo() {
 export function IconPlus() {
   return <Add className="icon icon-plus" aria-hidden="true" {...W} />;
 }
+export function IconFlag() {
+  return <Flag className="icon icon-flag" aria-hidden="true" {...W} />;
+}
+export function IconBomb() {
+  return <Bomb className="icon icon-bomb" aria-hidden="true" {...W} />;
+}
+export function IconTimer() {
+  return <Timer className="icon icon-timer" aria-hidden="true" {...O} />;
+}
 export function IconChevronLeft() {
   return (
     <ChevronLeft
@@ -73,11 +85,14 @@ export function IconButton({
   label,
   onClick,
   disabled,
+  active,
   children,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  /** toggle semantics: paints the pressed state (flag mode etc.) */
+  active?: boolean;
   children: ReactNode;
 }) {
   const [tip, setTip] = useState(false);
@@ -90,8 +105,9 @@ export function IconButton({
 
   return (
     <button
-      className="icon-button"
+      className={"icon-button" + (active ? " active" : "")}
       aria-label={label}
+      aria-pressed={active}
       title={label}
       disabled={disabled}
       onClick={onClick}

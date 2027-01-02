@@ -98,5 +98,7 @@
   "color.violet": "紫色",
   "color.green": "绿色",
   "color.amber": "琥珀色",
-  "color.rose": "玫瑰色"
+  "color.rose": "玫瑰色",
+  "game.minesweeper.win": "全部地雷已排除！",
+  "game.minesweeper.flagHint": "长按插旗"
 }

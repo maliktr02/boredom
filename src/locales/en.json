@@ -99,5 +99,7 @@
   "color.violet": "Violet",
   "color.green": "Green",
   "color.amber": "Amber",
-  "color.rose": "Rose"
+  "color.rose": "Rose",
+  "game.minesweeper.win": "All mines cleared!",
+  "game.minesweeper.flagHint": "Long-press to flag"
 }

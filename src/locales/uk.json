@@ -101,5 +101,7 @@
   "color.violet": "Фіолетовий",
   "color.green": "Зелений",
   "color.amber": "Бурштиновий",
-  "color.rose": "Рожевий"
+  "color.rose": "Рожевий",
+  "game.minesweeper.win": "Усі міни розміновано!",
+  "game.minesweeper.flagHint": "Утримуйте, щоб поставити прапорець"
 }

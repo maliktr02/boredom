@@ -99,5 +99,7 @@
   "color.violet": "ஊதா",
   "color.green": "பச்சை",
   "color.amber": "அம்பர்",
-  "color.rose": "ரோஜா"
+  "color.rose": "ரோஜா",
+  "game.minesweeper.win": "மொத்த மைன்களும் நீக்கப்பட்டன!",
+  "game.minesweeper.flagHint": "கொடியிட அழுத்திப் பிடிக்கவும்"
 }

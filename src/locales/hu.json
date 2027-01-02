@@ -99,5 +99,7 @@
   "color.violet": "Lila",
   "color.green": "Zöld",
   "color.amber": "Borostyán",
-  "color.rose": "Rózsaszín"
+  "color.rose": "Rózsaszín",
+  "game.minesweeper.win": "Minden akna felderítve!",
+  "game.minesweeper.flagHint": "Nyomd hosszan a jelöléshez"
 }

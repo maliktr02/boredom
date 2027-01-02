@@ -59,3 +59,25 @@ export const statsFor2048 = {
   finish: (best?: number) => useStats.getState().finishGame("2048", best),
   win: (best?: number) => useStats.getState().winGame("2048", best),
 };
+
+/**
+ * Minesweeper's "best" is a *time* in seconds — lower wins — so it merges
+ * with Math.min (0 = unset) instead of the generic Math.max.
+ */
+export const statsForMinesweeper = {
+  finish: () => useStats.getState().finishGame("minesweeper"),
+  win: (seconds: number) =>
+    useStats.setState((s) => {
+      const g = s.games.minesweeper ?? { plays: 0, wins: 0, best: 0 };
+      return {
+        games: {
+          ...s.games,
+          minesweeper: {
+            plays: g.plays + 1,
+            wins: g.wins + 1,
+            best: g.best ? Math.min(g.best, seconds) : seconds,
+          },
+        },
+      };
+    }),
+};

@@ -99,5 +99,7 @@
   "color.violet": "Lila",
   "color.green": "Grön",
   "color.amber": "Bärnstens",
-  "color.rose": "Rosa"
+  "color.rose": "Rosa",
+  "game.minesweeper.win": "Alla minor är rensade!",
+  "game.minesweeper.flagHint": "Tryck länge för en flagga"
 }

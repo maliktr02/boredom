@@ -99,5 +99,7 @@
   "color.violet": "Лилав",
   "color.green": "Зелен",
   "color.amber": "Кехлибарен",
-  "color.rose": "Розов"
+  "color.rose": "Розов",
+  "game.minesweeper.win": "Всички минове са обезвредени!",
+  "game.minesweeper.flagHint": "За флажок натиснете и задръжте"
 }
