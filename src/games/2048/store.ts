@@ -1,69 +1,99 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
+  fromValues,
   hasMoves,
   highestTile,
   move,
   newGame,
-  withRandomTile,
+  spawnTile,
+  toValues,
   type Direction,
-  type Grid,
+  type Tile,
 } from "./logic";
+import { sfx, haptic } from "../../platform/sfx";
 
 export type GameStatus = "playing" | "won" | "lost";
 
 interface Snapshot {
-  grid: Grid;
+  tiles: Tile[];
   score: number;
 }
 
 interface GameState extends Snapshot {
   best: number;
   status: GameStatus;
+  /** merge sources, rendered one extra frame so they visibly slide in */
+  dead: Tile[];
   previous: Snapshot | null;
-  /** Cells touched by the last move, for animations. */
-  lastMove: { mergedCells: ReadonlySet<number> };
   move: (dir: Direction) => void;
   keepPlaying: () => void;
   undo: () => void;
   newGame: () => void;
 }
 
+const DEAD_MS = 150; // must match --dur-tile in 2048.css
+
+let clearDead: ReturnType<typeof setTimeout> | undefined;
+
 export const useGame2048 = create<GameState>()(
   persist(
     (set, get) => ({
-      grid: newGame(),
+      tiles: newGame(),
       score: 0,
       best: 0,
       status: "playing",
+      dead: [],
       previous: null,
-      lastMove: { mergedCells: new Set<number>() },
 
       move: (dir) => {
         const s = get();
         if (s.status === "lost" || s.status === "won") return;
 
-        const result = move(s.grid, dir);
+        const result = move(s.tiles, dir);
         if (!result.moved) return;
 
-        const grid = withRandomTile(result.grid);
+        const alive = [...result.tiles];
+        const extra = spawnTile(alive);
+        if (extra) alive.push(extra);
+
         const score = s.score + result.gained;
         const best = Math.max(s.best, score);
+        const reached2048 = highestTile(alive) >= 2048;
         const status: GameStatus =
-          highestTile(grid) >= 2048 && s.status === "playing"
+          reached2048 && s.status === "playing"
             ? "won"
-            : hasMoves(grid)
+            : hasMoves(alive)
               ? "playing"
               : "lost";
 
         set({
-          grid,
+          tiles: alive,
+          dead: result.dead,
           score,
           best,
           status,
-          previous: { grid: s.grid, score: s.score },
-          lastMove: { mergedCells: result.mergedCells },
+          previous: { tiles: s.tiles, score: s.score },
         });
+        clearTimeout(clearDead);
+        clearDead = setTimeout(
+          () => set((st) => (st.dead.length ? { ...st, dead: [] } : st)),
+          DEAD_MS,
+        );
+
+        if (status === "won") {
+          sfx("win");
+          haptic([20, 40, 20, 40, 40]);
+        } else if (status === "lost") {
+          sfx("lose");
+          haptic([60, 40, 60]);
+        } else {
+          sfx("slide");
+          if (result.gained > 0) {
+            sfx("merge");
+            haptic(12);
+          }
+        }
       },
 
       keepPlaying: () => set({ status: "playing" }),
@@ -72,31 +102,77 @@ export const useGame2048 = create<GameState>()(
         const s = get();
         if (!s.previous) return;
         set({
-          grid: s.previous.grid,
+          tiles: s.previous.tiles,
           score: s.previous.score,
           status: "playing",
+          dead: [],
           previous: null,
-          lastMove: { mergedCells: new Set() },
         });
+        sfx("undo");
+        haptic(8);
       },
 
-      newGame: () =>
+      newGame: () => {
         set({
-          grid: newGame(),
+          tiles: newGame(),
           score: 0,
           status: "playing",
+          dead: [],
           previous: null,
-          lastMove: { mergedCells: new Set() },
-        }),
+        });
+        sfx("tap");
+      },
     }),
     {
       name: "boredom.game.2048",
-      partialize: ({ grid, score, best, status }) => ({
-        grid,
-        score,
-        best,
-        status,
-      }),
+      version: 2,
+      storage: {
+        getItem: (name) => {
+          const raw = localStorage.getItem(name);
+          if (!raw) return null;
+          try {
+            const parsed = JSON.parse(raw) as {
+              state?: Record<string, unknown>;
+              version?: number;
+            };
+            const s = parsed.state ?? {};
+            const status = (s.status as GameStatus) ?? "playing";
+            // v1 stored `grid`, v2 stores `values`
+            const values = (s.values as number[]) ?? (s.grid as number[]) ?? [];
+            const tiles = fromValues(values);
+            return {
+              version: 2,
+              // data only — the actions come from the store initializer
+              state: {
+                tiles: tiles.length ? tiles : newGame(),
+                score: (s.score as number) ?? 0,
+                best: (s.best as number) ?? 0,
+                status,
+                dead: [],
+                previous: null,
+              } as unknown as GameState,
+            };
+          } catch {
+            return null;
+          }
+        },
+        setItem: (name, value) => {
+          const s = value.state;
+          localStorage.setItem(
+            name,
+            JSON.stringify({
+              version: 2,
+              state: {
+                values: toValues(s.tiles),
+                score: s.score,
+                best: s.best,
+                status: s.status,
+              },
+            }),
+          );
+        },
+        removeItem: (name) => localStorage.removeItem(name),
+      },
     },
   ),
 );

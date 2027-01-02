@@ -4,100 +4,202 @@
   gap: 0.75rem;
 }
 
+/* --tb-gap drives both the empty-cell grid and the absolutely positioned
+   tile layer, so square cells are guaranteed at any board size. */
 .board {
+  --tb-gap: clamp(6px, 2.2vw, 10px);
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
   aspect-ratio: 1;
-  padding: 8px;
+  padding: var(--tb-gap);
   background: var(--surface-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   touch-action: none;
   user-select: none;
-  max-width: 100%;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--tb-gap);
+  height: 100%;
 }
 
 .cell {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--fg) 5%, var(--bg));
-  display: grid;
-  place-items: center;
-  overflow: hidden;
 }
 
-.tile {
-  width: 100%;
-  height: 100%;
+/* Tile layer: one element per tile, moved only via translate transforms
+   (GPU-friendly, and the % is relative to the tile itself → exact spacing). */
+.tiles {
+  position: absolute;
+  inset: var(--tb-gap);
+}
+
+.tile-el {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc((100% - 3 * var(--tb-gap)) / 4);
+  height: calc((100% - 3 * var(--tb-gap)) / 4);
+  transform: translate(
+    calc(var(--col) * (100% + var(--tb-gap))),
+    calc(var(--row) * (100% + var(--tb-gap)))
+  );
+  transition: transform var(--dur-tile) var(--ease-out);
+  will-change: transform;
+}
+
+.tile-face {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(1.1rem, 8vw, 1.9rem);
-  animation: tile-pop 0.14s ease-out;
+  font-size: clamp(1.05rem, 7.5vw, 1.85rem);
+  box-shadow: var(--shadow-1);
 }
 
-.merged .tile {
-  animation: tile-merge 0.18s ease-out;
+/* slide-in merges: the two sources fade under the popping result */
+.tile-el.dead {
+  transition:
+    transform var(--dur-tile) var(--ease-out),
+    opacity var(--dur-tile) linear;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tile-el.spawned .tile-face {
+  animation: tile-pop var(--dur-tile) var(--spring) backwards;
+}
+
+.tile-el.merged .tile-face {
+  animation: tile-merge 190ms var(--spring);
 }
 
 /* Tile shades: a warm sand→ink ramp derived from the theme tokens,
-   so light and dark themes stay consistent with zero extra work. */
-.cell.filled {
-  background: transparent;
-}
-
-.cell.filled .tile {
+   so light and dark themes stay consistent with zero extra work.
+   1024+ go full ink, 2048 gets the teal accent, beyond it stays ink. */
+.tile-el .tile-face {
   background: color-mix(in srgb, var(--fg) 10%, var(--bg));
 }
-
-.cell.filled[data-val="4"] .tile {
+.tile-el[data-val="4"] .tile-face {
   background: color-mix(in srgb, var(--fg) 16%, var(--bg));
 }
-.cell.filled[data-val="8"] .tile {
+.tile-el[data-val="8"] .tile-face {
   background: color-mix(in srgb, var(--fg) 23%, var(--bg));
 }
-.cell.filled[data-val="16"] .tile {
+.tile-el[data-val="16"] .tile-face {
   background: color-mix(in srgb, var(--fg) 30%, var(--bg));
 }
-.cell.filled[data-val="32"] .tile {
+.tile-el[data-val="32"] .tile-face {
   background: color-mix(in srgb, var(--fg) 38%, var(--bg));
 }
-.cell.filled[data-val="64"] .tile {
+.tile-el[data-val="64"] .tile-face {
   background: color-mix(in srgb, var(--fg) 46%, var(--bg));
 }
-.cell.filled[data-val="128"] .tile,
-.cell.filled[data-val="256"] .tile,
-.cell.filled[data-val="512"] .tile,
-.cell.filled[data-val="1024"] .tile,
-.cell.filled[data-val="2048"] .tile {
-  background: color-mix(in srgb, var(--fg) 56%, var(--bg));
+.tile-el[data-val="128"] .tile-face,
+.tile-el[data-val="256"] .tile-face {
+  background: color-mix(in srgb, var(--fg) 58%, var(--bg));
   color: var(--bg);
 }
-
-.cell.filled[data-val="256"] .tile,
-.cell.filled[data-val="512"] .tile {
-  background: color-mix(in srgb, var(--fg) 68%, var(--bg));
+.tile-el[data-val="512"] .tile-face {
+  background: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  color: var(--bg);
+}
+.tile-el[data-val="1024"] .tile-face,
+.tile-el[data-val="4096"] .tile-face,
+.tile-el[data-val="8192"] .tile-face,
+.tile-el[data-val="16384"] .tile-face,
+.tile-el[data-val="32768"] .tile-face,
+.tile-el[data-val="65536"] .tile-face,
+.tile-el[data-val="131072"] .tile-face {
+  background: color-mix(in srgb, var(--fg) 84%, var(--bg));
+  color: var(--bg);
+}
+.tile-el[data-val="2048"] .tile-face {
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
-.cell.filled[data-val="1024"] .tile,
-.cell.filled[data-val="2048"] .tile {
-  background: color-mix(in srgb, var(--fg) 82%, var(--bg));
+.tile-el[data-val="1024"] .tile-face,
+.tile-el[data-val="2048"] .tile-face {
+  font-size: clamp(0.85rem, 6vw, 1.45rem);
+}
+.tile-el[data-val="4096"] .tile-face,
+.tile-el[data-val="8192"] .tile-face,
+.tile-el[data-val="16384"] .tile-face,
+.tile-el[data-val="32768"] .tile-face,
+.tile-el[data-val="65536"] .tile-face,
+.tile-el[data-val="131072"] .tile-face {
+  font-size: clamp(0.7rem, 5vw, 1.2rem);
 }
 
 @keyframes tile-pop {
   from {
-    transform: scale(0.6);
+    transform: scale(0.4);
     opacity: 0;
   }
 }
 
 @keyframes tile-merge {
-  50% {
-    transform: scale(1.12);
+  45% {
+    transform: scale(1.16);
   }
+}
+
+/* score feedback */
+.stat {
+  position: relative;
+}
+
+.stat .value {
+  display: inline-block;
+}
+
+.stat .value:not(:first-child) {
+  animation: score-bump 240ms var(--spring);
+}
+
+.score-gain {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-end: -0.15rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  pointer-events: none;
+  animation: gain-float 700ms var(--ease-out) forwards;
+}
+
+@keyframes score-bump {
+  from {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes gain-float {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1.2rem);
+  }
+}
+
+/* win confetti */
+.ink-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .overlay {
@@ -113,6 +215,7 @@
   border-radius: var(--radius-md);
   animation: overlay-in 0.25s ease;
   text-align: center;
+  z-index: 3;
 }
 
 .overlay p {

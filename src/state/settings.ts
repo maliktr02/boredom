@@ -5,15 +5,22 @@ import { setLanguage, type Language } from "../i18n";
 
 export type ThemeMode = "system" | "light" | "dark";
 export type TextSize = "s" | "m" | "l" | "xl";
+export type MotionMode = "system" | "full" | "low";
 const TEXT_SCALE: Record<TextSize, number> = { s: 0.85, m: 1, l: 1.15, xl: 1.3 };
 
 interface SettingsState {
   theme: ThemeMode;
   language: Language | "system";
   textSize: TextSize;
+  motion: MotionMode;
+  sound: boolean;
+  haptics: boolean;
   setTheme: (theme: ThemeMode) => void;
   setLanguage: (language: Language | "system") => void;
   setTextSize: (size: TextSize) => void;
+  setMotion: (motion: MotionMode) => void;
+  setSound: (sound: boolean) => void;
+  setHaptics: (haptics: boolean) => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -22,6 +29,9 @@ export const useSettings = create<SettingsState>()(
       theme: "system",
       language: "system",
       textSize: "m",
+      motion: "system",
+      sound: true,
+      haptics: true,
       setTheme: (theme) => {
         set({ theme });
         applyTheme();
@@ -34,6 +44,12 @@ export const useSettings = create<SettingsState>()(
         set({ textSize });
         applyTextSize();
       },
+      setMotion: (motion) => {
+        set({ motion });
+        applyMotion();
+      },
+      setSound: (sound) => set({ sound }),
+      setHaptics: (haptics) => set({ haptics }),
     }),
     { name: "boredom.settings" },
   ),
@@ -61,11 +77,35 @@ export function applyTextSize() {
   );
 }
 
+/** Resolve the effective motion level ("full" | "low"). */
+export function resolveMotion(): "full" | "low" {
+  const mode = useSettings.getState().motion;
+  if (mode !== "system") return mode;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "low"
+    : "full";
+}
+
+export function applyMotion() {
+  document.documentElement.dataset.motion = resolveMotion();
+}
+
+/** Cheap check for game code (no React): skip confetti/FLIP when low. */
+export function motionIsLow() {
+  return resolveMotion() === "low";
+}
+
 // Follow OS theme changes live while in "system" mode.
 window
   .matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", () => {
     if (useSettings.getState().theme === "system") applyTheme();
+  });
+
+window
+  .matchMedia("(prefers-reduced-motion: reduce)")
+  .addEventListener("change", () => {
+    if (useSettings.getState().motion === "system") applyMotion();
   });
 
 /** Small helper to translate strings outside of React components. */

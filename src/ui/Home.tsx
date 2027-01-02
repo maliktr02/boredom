@@ -1,23 +1,37 @@
 import { useTranslation } from "react-i18next";
-import type { GameId } from "../App";
+import type { GameId, TransitionOrigin } from "../App";
 import { Logo } from "../assets/Logo";
-import { useSettings, type TextSize, type ThemeMode } from "../state/settings";
+import { sfx } from "../platform/sfx";
+import {
+  useSettings,
+  type MotionMode,
+  type TextSize,
+  type ThemeMode,
+} from "../state/settings";
 import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
 
-const UPCOMING = [
-  "sudoku",
-  "minesweeper",
-  "chess",
-] as const;
+const UPCOMING = ["sudoku", "minesweeper", "chess"] as const;
 
 interface Props {
-  onOpen: (game: GameId) => void;
+  onOpen: (game: GameId, origin: DOMRect | null) => void;
 }
 
 export function Home({ onOpen }: Props) {
   const { t } = useTranslation();
-  const { theme, setTheme, language, setLanguage, textSize, setTextSize } =
-    useSettings();
+  const {
+    theme,
+    setTheme,
+    language,
+    setLanguage,
+    textSize,
+    setTextSize,
+    motion,
+    setMotion,
+    sound,
+    setSound,
+    haptics,
+    setHaptics,
+  } = useSettings();
 
   return (
     <div className="app">
@@ -32,7 +46,10 @@ export function Home({ onOpen }: Props) {
         <button
           className="game-card"
           style={{ animationDelay: "0ms" }}
-          onClick={() => onOpen("2048")}
+          onClick={(e) => {
+            sfx("tap");
+            onOpen("2048", e.currentTarget.getBoundingClientRect());
+          }}
         >
           <span className="name">{t("game.2048")}</span>
           <span className="tagline">{t("game.2048.tagline")}</span>
@@ -84,6 +101,54 @@ export function Home({ onOpen }: Props) {
         </div>
 
         <div className="settings-row">
+          <span className="label">{t("common.motion")}</span>
+          <div className="segmented" role="group">
+            {(["system", "full", "low"] as MotionMode[]).map((mode) => (
+              <button
+                key={mode}
+                aria-pressed={motion === mode}
+                onClick={() => setMotion(mode)}
+              >
+                {t(`motion.${mode}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
+          <span className="label">{t("common.sound")}</span>
+          <div className="segmented" role="group">
+            {[true, false].map((on) => (
+              <button
+                key={String(on)}
+                aria-pressed={sound === on}
+                onClick={() => {
+                  setSound(on);
+                  if (on) sfx("tap");
+                }}
+              >
+                {t(on ? "common.on" : "common.off")}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
+          <span className="label">{t("common.haptics")}</span>
+          <div className="segmented" role="group">
+            {[true, false].map((on) => (
+              <button
+                key={String(on)}
+                aria-pressed={haptics === on}
+                onClick={() => setHaptics(on)}
+              >
+                {t(on ? "common.on" : "common.off")}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
           <span className="label">{t("common.language")}</span>
           <div className="segmented" role="group">
             {SUPPORTED_LANGUAGES.map((lang: Language) => (
@@ -101,3 +166,6 @@ export function Home({ onOpen }: Props) {
     </div>
   );
 }
+
+// re-exported so App can keep a single import source for the type
+export type { TransitionOrigin };
