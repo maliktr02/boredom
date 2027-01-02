@@ -90,5 +90,6 @@
   "backup.import": "İçe aktar",
   "backup.exported": "Yedek Belgeler'e kaydedildi",
   "backup.imported": "{{count}} kayıt geri yüklendi",
-  "backup.failed": "Bir şey ters gitti"
+  "backup.failed": "Bir şey ters gitti",
+  "about.crashesShow_other": "{{count}} kayıt"
 }

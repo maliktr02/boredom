@@ -43,6 +43,14 @@ export const LANGUAGES = [
   { code: "bg", native: "Български", matches: ["bg"] },
   { code: "hr", native: "Hrvatski", matches: ["hr"] },
   { code: "he", native: "עברית", rtl: true, matches: ["he"] },
+  { code: "az", native: "Azərbaycanca", matches: ["az"] },
+  { code: "uz", native: "Oʻzbekcha", matches: ["uz"] },
+  { code: "kk", native: "Қазақша", matches: ["kk"] },
+  { code: "ur", native: "اردو", rtl: true, matches: ["ur"] },
+  { code: "bn", native: "বাংলা", matches: ["bn"] },
+  { code: "ta", native: "தமிழ்", matches: ["ta"] },
+  { code: "ca", native: "Català", matches: ["ca"] },
+  { code: "eu", native: "Euskara", matches: ["eu"] },
 ] as const satisfies readonly LanguageDef[];
 
 export type Language = (typeof LANGUAGES)[number]["code"];

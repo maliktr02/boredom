@@ -79,7 +79,7 @@
   "about.devBuild": "versión de desarrollo",
   "about.licensesShort": "Licencias",
   "about.sourceShort": "Código",
-  "about.devsShort": "Devs",
+  "about.devsShort": "Equipo",
   "game.mahjong": "Mahjong",
   "game.mahjong.card": "Mahjong",
   "game.battleship": "Hundir la flota",
@@ -90,5 +90,7 @@
   "backup.import": "Importar",
   "backup.exported": "Copia guardada en Documentos",
   "backup.imported": "{{count}} entradas restauradas",
-  "backup.failed": "Algo salió mal"
+  "backup.failed": "Algo salió mal",
+  "about.crashesShow_one": "{{count}} entrada",
+  "about.crashesShow_other": "{{count}} entradas"
 }

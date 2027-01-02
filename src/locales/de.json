@@ -90,5 +90,7 @@
   "backup.import": "Importieren",
   "backup.exported": "Sicherung in Dokumente gespeichert",
   "backup.imported": "{{count}} Einträge wiederhergestellt",
-  "backup.failed": "Etwas ist schiefgelaufen"
+  "backup.failed": "Etwas ist schiefgelaufen",
+  "about.crashesShow_one": "{{count}} Eintrag",
+  "about.crashesShow_other": "{{count}} Einträge"
 }

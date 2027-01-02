@@ -93,5 +93,6 @@
   "backup.import": "Импорт",
   "backup.exported": "Копия сохранена в «Документы»",
   "backup.imported": "Записей восстановлено: {{count}}",
-  "backup.failed": "Что-то пошло не так"
+  "backup.failed": "Что-то пошло не так",
+  "about.crashesShow_other": "{{count}} записей"
 }
