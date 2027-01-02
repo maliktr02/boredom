@@ -652,6 +652,62 @@ const PACKS = {
   ],
 };
 
+// Keys added after the first machine-translation pass: fully translated for
+// the curated languages, English fallback for the rest (community PRs
+// welcome — see CONTRIBUTING.md).
+const EXTRA = {
+  en: {
+    "backup.title": "Backup",
+    "backup.note":
+      "Your progress lives only on this device. System backup covers it automatically, or keep a copy in your Documents folder.",
+    "backup.export": "Export backup file",
+    "backup.import": "Import from Documents",
+    "backup.exported": "Backup saved to Documents",
+    "backup.imported": "{{count}} entries restored",
+    "backup.failed": "Something went wrong",
+  },
+  tr: {
+    "backup.title": "Yedek",
+    "backup.note":
+      "İlerlemen sadece bu cihazda durur. Sistem yedeği otomatik kapsar; istersen Belgeler klasörüne bir kopya alabilirsin.",
+    "backup.export": "Yedek dosyasını dışa aktar",
+    "backup.import": "Belgeler'den içe aktar",
+    "backup.exported": "Yedek Belgeler'e kaydedildi",
+    "backup.imported": "{{count}} kayıt geri yüklendi",
+    "backup.failed": "Bir şey ters gitti",
+  },
+  de: {
+    "backup.title": "Sicherung",
+    "backup.note":
+      "Dein Fortschritt bleibt nur auf diesem Gerät. Die Systemsicherung erledigt das automatisch — oder speichere eine Kopie im Ordner „Dokumente“.",
+    "backup.export": "Sicherung exportieren",
+    "backup.import": "Aus Dokumente importieren",
+    "backup.exported": "Sicherung in Dokumente gespeichert",
+    "backup.imported": "{{count}} Einträge wiederhergestellt",
+    "backup.failed": "Etwas ist schiefgelaufen",
+  },
+  es: {
+    "backup.title": "Copia de seguridad",
+    "backup.note":
+      "Tu progreso vive solo en este dispositivo. La copia del sistema la cubre automáticamente, o guarda una copia en la carpeta Documentos.",
+    "backup.export": "Exportar copia",
+    "backup.import": "Importar desde Documentos",
+    "backup.exported": "Copia guardada en Documentos",
+    "backup.imported": "{{count}} entradas restauradas",
+    "backup.failed": "Algo salió mal",
+  },
+  ru: {
+    "backup.title": "Резервная копия",
+    "backup.note":
+      "Прогресс хранится только на этом устройстве. Системное резервное копирование покрывает его автоматически, либо сохраните копию в папке «Документы».",
+    "backup.export": "Экспортировать копию",
+    "backup.import": "Импортировать из «Документов»",
+    "backup.exported": "Копия сохранена в «Документы»",
+    "backup.imported": "Записей восстановлено: {{count}}",
+    "backup.failed": "Что-то пошло не так",
+  },
+};
+
 const out = {};
 mkdirSync("src/locales", { recursive: true });
 for (const [code, pack] of Object.entries(PACKS)) {
@@ -671,6 +727,7 @@ for (const [code, pack] of Object.entries(PACKS)) {
   dict["textsize.xl"] = "XL";
   for (const [suffix, value] of Object.entries(PLURALS[code] ?? {}))
     dict[`about.crashesShow${suffix}`] = value;
+  Object.assign(dict, EXTRA.en, EXTRA[code] ?? {});
   writeFileSync(
     `src/locales/${code}.json`,
     JSON.stringify(dict, null, 2) + "\n",

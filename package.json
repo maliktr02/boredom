@@ -16,7 +16,9 @@
     "icons:preview": "node scripts/preview-icons.mjs",
     "logo": "node scripts/clean-logo.mjs",
     "licenses": "node scripts/oss-licenses.mjs",
-    "locales": "node scripts/gen-locales.mjs"
+    "locales": "node scripts/gen-locales.mjs",
+    "sync-version": "node scripts/sync-version.mjs",
+    "aab": "node scripts/sync-version.mjs && npm run build && npx cap sync android && cd android && gradlew.bat bundleRelease"
   },
   "repository": {
     "type": "git",
@@ -32,6 +34,8 @@
   "dependencies": {
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3",
     "i18next": "^27.2.17",
     "react": "^19.3.1",

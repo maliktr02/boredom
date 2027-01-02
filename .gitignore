@@ -11,3 +11,8 @@ android/local.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# release signing (see PLAYLAUNCH.md)
+android/keystore.properties
+*.keystore
+*.jks

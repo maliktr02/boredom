@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cloud backup + device-to-device transfer (API 31+). Same story: the app
+     has no accounts; this is the user's own data moving with their device. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <include domain="file" path="." />
+        <include domain="root" path="app_webview" />
+        <exclude domain="file" path="documents/boredom-backup.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <include domain="file" path="." />
+        <include domain="root" path="app_webview" />
+        <exclude domain="file" path="documents/boredom-backup.json" />
+    </device-transfer>
+</data-extraction-rules>

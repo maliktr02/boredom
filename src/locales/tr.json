@@ -68,5 +68,12 @@
   "textsize.s": "S",
   "textsize.m": "M",
   "textsize.l": "L",
-  "textsize.xl": "XL"
+  "textsize.xl": "XL",
+  "backup.title": "Yedek",
+  "backup.note": "İlerlemen sadece bu cihazda durur. Sistem yedeği otomatik kapsar; istersen Belgeler klasörüne bir kopya alabilirsin.",
+  "backup.export": "Yedek dosyasını dışa aktar",
+  "backup.import": "Belgeler'den içe aktar",
+  "backup.exported": "Yedek Belgeler'e kaydedildi",
+  "backup.imported": "{{count}} kayıt geri yüklendi",
+  "backup.failed": "Bir şey ters gitti"
 }

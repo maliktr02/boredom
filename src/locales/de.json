@@ -68,5 +68,12 @@
   "textsize.s": "S",
   "textsize.m": "M",
   "textsize.l": "L",
-  "textsize.xl": "XL"
+  "textsize.xl": "XL",
+  "backup.title": "Sicherung",
+  "backup.note": "Dein Fortschritt bleibt nur auf diesem Gerät. Die Systemsicherung erledigt das automatisch — oder speichere eine Kopie im Ordner „Dokumente“.",
+  "backup.export": "Sicherung exportieren",
+  "backup.import": "Aus Dokumente importieren",
+  "backup.exported": "Sicherung in Dokumente gespeichert",
+  "backup.imported": "{{count}} Einträge wiederhergestellt",
+  "backup.failed": "Etwas ist schiefgelaufen"
 }

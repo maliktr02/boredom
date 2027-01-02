@@ -635,6 +635,39 @@ button:disabled {
   font-weight: 650;
 }
 
+/* ============================================================ backup */
+.backup-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  margin-block-start: 1rem;
+}
+
+.backup-card h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.backup-msg {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.backup-msg.ok {
+  color: var(--accent-strong);
+}
+
+.backup-msg.err {
+  color: #c0564b;
+}
+
+[data-theme="dark"] .backup-msg.err {
+  color: #e08578;
+}
+
 /* ============================================================ icons & icon buttons */
 .icon {
   inline-size: 1.25em;

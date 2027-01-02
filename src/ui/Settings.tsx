@@ -7,6 +7,7 @@ import {
   type ThemeMode,
 } from "../state/settings";
 import { LANGUAGES, type Language } from "../i18n";
+import { BackupCard } from "./BackupCard";
 import { VERSION_LABEL } from "./About";
 
 export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
@@ -134,6 +135,8 @@ export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
           </div>
         </div>
       </div>
+
+      <BackupCard />
 
       <button className="about-entry card" onClick={onOpenAbout}>
         <span className="about-mark">

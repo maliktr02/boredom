@@ -71,5 +71,12 @@
   "textsize.xl": "XL",
   "about.crashesShow_one": "{{count}} запис",
   "about.crashesShow_few": "{{count}} записи",
-  "about.crashesShow_many": "{{count}} записів"
+  "about.crashesShow_many": "{{count}} записів",
+  "backup.title": "Backup",
+  "backup.note": "Your progress lives only on this device. System backup covers it automatically, or keep a copy in your Documents folder.",
+  "backup.export": "Export backup file",
+  "backup.import": "Import from Documents",
+  "backup.exported": "Backup saved to Documents",
+  "backup.imported": "{{count}} entries restored",
+  "backup.failed": "Something went wrong"
 }

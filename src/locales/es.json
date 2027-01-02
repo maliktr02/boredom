@@ -68,5 +68,12 @@
   "textsize.s": "S",
   "textsize.m": "M",
   "textsize.l": "L",
-  "textsize.xl": "XL"
+  "textsize.xl": "XL",
+  "backup.title": "Copia de seguridad",
+  "backup.note": "Tu progreso vive solo en este dispositivo. La copia del sistema la cubre automáticamente, o guarda una copia en la carpeta Documentos.",
+  "backup.export": "Exportar copia",
+  "backup.import": "Importar desde Documentos",
+  "backup.exported": "Copia guardada en Documentos",
+  "backup.imported": "{{count}} entradas restauradas",
+  "backup.failed": "Algo salió mal"
 }

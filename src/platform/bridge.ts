@@ -42,9 +42,7 @@ declare global {
   interface Window {
     Capacitor?: { getPlatform(): string };
   }
-}
-
-/**
+}/**
  * Capacitor bridge. @capacitor/app (hardware back button) and persistent
  * storage are wired in as features land.
  */
@@ -69,6 +67,11 @@ class CapacitorBridge extends WebBridge {
   }
 }
 
-export const platform: PlatformBridge = window.Capacitor
+// The Capacitor web runtime also defines window.Capacitor (getPlatform()
+// returns "web"), so only treat it as native when the platform is real.
+const capacitorNative =
+  !!window.Capacitor && window.Capacitor.getPlatform() !== "web";
+
+export const platform: PlatformBridge = capacitorNative
   ? new CapacitorBridge()
   : new WebBridge();

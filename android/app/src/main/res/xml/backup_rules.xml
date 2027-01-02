@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto Backup (API 23–30): keep everything, especially the WebView
+     storage that holds localStorage (game progress, stats, settings). -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <include domain="file" path="." />
+    <include domain="root" path="app_webview" />
+    <exclude domain="file" path="documents/boredom-backup.json" />
+</full-backup-content>

@@ -70,5 +70,12 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "about.crashesShow_one": "{{count}} entry",
-  "about.crashesShow_other": "{{count}} entries"
+  "about.crashesShow_other": "{{count}} entries",
+  "backup.title": "Backup",
+  "backup.note": "Your progress lives only on this device. System backup covers it automatically, or keep a copy in your Documents folder.",
+  "backup.export": "Export backup file",
+  "backup.import": "Import from Documents",
+  "backup.exported": "Backup saved to Documents",
+  "backup.imported": "{{count}} entries restored",
+  "backup.failed": "Something went wrong"
 }
