@@ -15,12 +15,14 @@ interface SettingsState {
   motion: MotionMode;
   sound: boolean;
   haptics: boolean;
+  welcomeSeen: boolean;
   setTheme: (theme: ThemeMode) => void;
   setLanguage: (language: Language | "system") => void;
   setTextSize: (size: TextSize) => void;
   setMotion: (motion: MotionMode) => void;
   setSound: (sound: boolean) => void;
   setHaptics: (haptics: boolean) => void;
+  setWelcomeSeen: () => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -32,6 +34,7 @@ export const useSettings = create<SettingsState>()(
       motion: "system",
       sound: true,
       haptics: true,
+      welcomeSeen: false,
       setTheme: (theme) => {
         set({ theme });
         applyTheme();
@@ -50,6 +53,7 @@ export const useSettings = create<SettingsState>()(
       },
       setSound: (sound) => set({ sound }),
       setHaptics: (haptics) => set({ haptics }),
+      setWelcomeSeen: () => set({ welcomeSeen: true }),
     }),
     { name: "boredom.settings" },
   ),

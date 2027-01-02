@@ -14,7 +14,8 @@
     "android:install": "cd android && gradlew.bat installDebug",
     "icons": "node scripts/clean-logo.mjs && node scripts/make-icons.mjs && npx @capacitor/assets generate --android",
     "icons:preview": "node scripts/preview-icons.mjs",
-    "logo": "node scripts/clean-logo.mjs"
+    "logo": "node scripts/clean-logo.mjs",
+    "licenses": "node scripts/oss-licenses.mjs"
   },
   "repository": {
     "type": "git",

@@ -7,8 +7,9 @@ import {
   type ThemeMode,
 } from "../state/settings";
 import { SUPPORTED_LANGUAGES, type Language } from "../i18n";
+import { VERSION_LABEL } from "./About";
 
-export function Settings() {
+export function Settings({ onOpenAbout }: { onOpenAbout: () => void }) {
   const { t } = useTranslation();
   const {
     theme,
@@ -125,6 +126,22 @@ export function Settings() {
           </div>
         </div>
       </div>
+
+      <button className="about-entry card" onClick={onOpenAbout}>
+        <span className="about-mark">
+          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+          </svg>
+        </span>
+        <span className="name">{t("about.title")}</span>
+        <span className="spacer" />
+        <span className="muted">MIT · {VERSION_LABEL}</span>
+        <span className="chevron">
+          <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+            <path d="M8.6 4.6 16 12l-7.4 7.4L10 20.8 18.8 12 10 3.2z" />
+          </svg>
+        </span>
+      </button>
     </div>
   );
 }

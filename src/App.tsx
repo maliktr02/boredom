@@ -3,13 +3,15 @@ import { useTranslation } from "react-i18next";
 import { Home } from "./ui/Home";
 import { Stats } from "./ui/Stats";
 import { Settings } from "./ui/Settings";
+import { About } from "./ui/About";
+import { Welcome } from "./ui/Welcome";
 import { GameShell } from "./ui/GameShell";
 import { BootSplash } from "./ui/BootSplash";
 import { TabBar, type Tab } from "./ui/Icons";
 import { TwentyFortyEight } from "./games/2048/TwentyFortyEight";
 import { platform } from "./platform/bridge";
 import { sfx } from "./platform/sfx";
-import { motionIsLow } from "./state/settings";
+import { useSettings, motionIsLow } from "./state/settings";
 
 export type GameId = "2048";
 
@@ -26,6 +28,8 @@ export default function App() {
   const [game, setGame] = useState<GameId | null>(null);
   const [origin, setOrigin] = useState<TransitionOrigin | null>(null);
   const [exiting, setExiting] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const welcomeSeen = useSettings((s) => s.welcomeSeen);
   const { t } = useTranslation();
 
   const openGame = (id: GameId, rect: DOMRect | null) => {
@@ -52,16 +56,22 @@ export default function App() {
   const changeTab = (next: Tab) => {
     if (next === tab) return;
     sfx("tap");
+    setAboutOpen(false);
     setTab(next);
   };
 
-  // Hardware back button (Android): game → close; other tab → play; else
-  // unhandled so backButton.ts minimizes the app.
+  // Hardware back button (Android), innermost layer first: game → about →
+  // non-play tab → play; otherwise unhandled so backButton.ts minimizes.
   useEffect(() => {
     const onPop = (e: Event) => {
       if (game !== null) {
         e.preventDefault();
         requestClose();
+      } else if (!welcomeSeen) {
+        e.preventDefault(); // welcome must be acknowledged
+      } else if (aboutOpen) {
+        e.preventDefault();
+        setAboutOpen(false);
       } else if (tab !== "play") {
         e.preventDefault();
         setTab("play");
@@ -69,7 +79,7 @@ export default function App() {
     };
     window.addEventListener("boredom:back", onPop);
     return () => window.removeEventListener("boredom:back", onPop);
-  }, [game, tab, requestClose]);
+  }, [game, tab, aboutOpen, welcomeSeen, requestClose]);
 
   useEffect(() => {
     platform.keepAwake(game !== null);
@@ -79,7 +89,9 @@ export default function App() {
   return (
     <>
       {!booted && <BootSplash onDone={() => setBooted(true)} />}
-      {game === "2048" ? (
+      {!welcomeSeen ? (
+        <Welcome onDone={() => undefined} />
+      ) : game === "2048" ? (
         <GameShell
           title={t("game.2048")}
           origin={origin}
@@ -89,11 +101,13 @@ export default function App() {
         >
           <TwentyFortyEight />
         </GameShell>
+      ) : aboutOpen ? (
+        <About onBack={() => setAboutOpen(false)} />
       ) : (
         <>
           {tab === "play" && <Home onOpen={openGame} />}
           {tab === "stats" && <Stats />}
-          {tab === "settings" && <Settings />}
+          {tab === "settings" && <Settings onOpenAbout={() => setAboutOpen(true)} />}
           <TabBar tab={tab} onChange={changeTab} />
         </>
       )}
