@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "ネット不要 — ワンダウンロードでいつも一緒に。アカウント不要、登録不要。データは収集されません。オープンソース。",
-  "theme.special": "特別",
+  "theme.special": "黒",
   "common.prev": "前へ",
   "common.next": "次へ",
   "about.version": "バージョン",
@@ -91,5 +91,12 @@
   "backup.exported": "バックアップをドキュメントに保存しました",
   "backup.imported": "{{count}}件を復元しました",
   "backup.failed": "問題が発生しました",
-  "about.crashesShow_other": "{{count}}件"
+  "about.crashesShow_other": "{{count}}件",
+  "common.colors": "カラー",
+  "color.teal": "青緑",
+  "color.blue": "青",
+  "color.violet": "紫",
+  "color.green": "緑",
+  "color.amber": "琥珀",
+  "color.rose": "ローズ"
 }

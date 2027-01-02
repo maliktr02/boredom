@@ -173,7 +173,7 @@ export function TwentyFortyEight() {
     return () => clearTimeout(timer);
   }, [score]);
 
-  // Keyboard: arrows + WASD (desktop).
+  // Keyboard: arrows + WASD (dev browser convenience).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const dir = KEY_TO_DIR[e.key] ?? KEY_TO_DIR[e.key.toLowerCase()];

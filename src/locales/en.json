@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}} entry",
   "about.crashesShow_other": "{{count}} entries",
   "welcome.pitch": "no internet needed — one download, always with you. no account, no sign-up. your data is never collected. open source.",
-  "theme.special": "Special",
+  "theme.special": "Black",
   "common.prev": "Previous",
   "common.next": "Next",
   "about.version": "Version",
@@ -92,5 +92,12 @@
   "backup.import": "Import",
   "backup.exported": "Backup saved to Documents",
   "backup.imported": "{{count}} entries restored",
-  "backup.failed": "Something went wrong"
+  "backup.failed": "Something went wrong",
+  "common.colors": "Color",
+  "color.teal": "Teal",
+  "color.blue": "Blue",
+  "color.violet": "Violet",
+  "color.green": "Green",
+  "color.amber": "Amber",
+  "color.rose": "Rose"
 }

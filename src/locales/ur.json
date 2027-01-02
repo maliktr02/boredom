@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}} اندراج",
   "about.crashesShow_other": "{{count}} اندراجات",
   "welcome.pitch": "انٹرنیٹ کی ضرورت نہیں — ایک بار ڈاؤن لوڈ، ہمیشہ ساتھ۔ نہ اکاؤنٹ، نہ سائن اپ۔ آپ کا ڈیٹا کبھی جمع نہیں ہوتا۔ اوپن سورس۔",
-  "theme.special": "خاص",
+  "theme.special": "سیاہ",
   "common.prev": "پچھلا",
   "common.next": "اگلا",
   "about.version": "ورژن",
@@ -92,5 +92,12 @@
   "backup.import": "درآمد",
   "backup.exported": "بیک اپ دستاویزات میں محفوظ ہو گیا",
   "backup.imported": "{{count}} اندراج بحال ہو گئے",
-  "backup.failed": "کچھ غلط ہو گیا"
+  "backup.failed": "کچھ غلط ہو گیا",
+  "common.colors": "رنگ",
+  "color.teal": "فیروزی",
+  "color.blue": "نیلا",
+  "color.violet": "جامنی",
+  "color.green": "سبز",
+  "color.amber": "عنبری",
+  "color.rose": "گلابی"
 }

@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "без интернет — едно изтегляне, винаги с теб. без акаунт, без регистрация. данните ти никога не се събират. отворен код.",
-  "theme.special": "Специална",
+  "theme.special": "Чёрен",
   "common.prev": "Назад",
   "common.next": "Напред",
   "about.version": "Версия",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} записа са възстановени",
   "backup.failed": "Нещо се обърка",
   "about.crashesShow_one": "{{count}} запис",
-  "about.crashesShow_other": "{{count}} записа"
+  "about.crashesShow_other": "{{count}} записа",
+  "common.colors": "Цвят",
+  "color.teal": "Тюркоазен",
+  "color.blue": "Син",
+  "color.violet": "Лилав",
+  "color.green": "Зелен",
+  "color.amber": "Кехлибарен",
+  "color.rose": "Розов"
 }

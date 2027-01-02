@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "bez internetu — jedno stažení, vždy s sebou. bez účtu, bez registrace. vaše data nikdy nejsou shromažďována. open source.",
-  "theme.special": "Speciální",
+  "theme.special": "Černý",
   "common.prev": "Předchozí",
   "common.next": "Další",
   "about.version": "Verze",
@@ -93,5 +93,12 @@
   "backup.failed": "Něco se pokazilo",
   "about.crashesShow_one": "{{count}} záznam",
   "about.crashesShow_few": "{{count}} záznamy",
-  "about.crashesShow_other": "{{count}} záznamů"
+  "about.crashesShow_other": "{{count}} záznamů",
+  "common.colors": "Barva",
+  "color.teal": "Tyrkysová",
+  "color.blue": "Modrá",
+  "color.violet": "Fialová",
+  "color.green": "Zelená",
+  "color.amber": "Jantarová",
+  "color.rose": "Růžová"
 }

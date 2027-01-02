@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}} entrada",
   "about.crashesShow_other": "{{count}} entrades",
   "welcome.pitch": "sense internet — una descàrrega, sempre amb tu. sense compte, sense registre. les teves dades mai no es recullen. codi obert.",
-  "theme.special": "Especial",
+  "theme.special": "Negre",
   "common.prev": "Anterior",
   "common.next": "Següent",
   "about.version": "Versió",
@@ -92,5 +92,12 @@
   "backup.import": "Importa",
   "backup.exported": "Còpia desada a Documents",
   "backup.imported": "{{count}} entrades restaurades",
-  "backup.failed": "Alguna cosa ha anat malament"
+  "backup.failed": "Alguna cosa ha anat malament",
+  "common.colors": "Color",
+  "color.teal": "Verd blavós",
+  "color.blue": "Blau",
+  "color.violet": "Morat",
+  "color.green": "Verd",
+  "color.amber": "Ambre",
+  "color.rose": "Rosa"
 }

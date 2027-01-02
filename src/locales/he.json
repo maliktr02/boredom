@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "בלי אינטרנט — הורדה אחת, תמיד איתך. בלי חשבון, בלי הרשמה. הנתונים שלך לעולם לא נאספים. קוד פתוח.",
-  "theme.special": "מיוחד",
+  "theme.special": "שחור",
   "common.prev": "הקודם",
   "common.next": "הבא",
   "about.version": "גרסה",
@@ -92,5 +92,12 @@
   "backup.imported": "שוחזרו {{count}} רשומות",
   "backup.failed": "משהו השתבש",
   "about.crashesShow_one": "{{count}} רשומה",
-  "about.crashesShow_other": "{{count}} רשומות"
+  "about.crashesShow_other": "{{count}} רשומות",
+  "common.colors": "צבע",
+  "color.teal": "טורקיז",
+  "color.blue": "כחול",
+  "color.violet": "סגול",
+  "color.green": "ירוק",
+  "color.amber": "ענבר",
+  "color.rose": "ורוד"
 }

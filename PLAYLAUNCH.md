@@ -56,7 +56,7 @@ Upload via the Play Console (Production track). Closed testing requires
 
 - [ ] App boots with no INTERNET permission (WebView assets load from APK).
 - [ ] First run: boot animation → welcome → tabs.
-- [ ] All 31 languages render; ar/fa/he mirror correctly (incl. 2048 board).
+- [ ] All 39 languages render; ar/fa/he/ur mirror correctly (incl. 2048 board).
 - [ ] Auto Backup: uninstall → reinstall on a backed-up device restores
       score/stats/settings (Settings → Backup covers the manual path).
 - [ ] `npm test` green; debug APK smoke-tested on a physical phone.

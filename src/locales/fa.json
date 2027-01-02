@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "بدون اینترنت — یک بار دانلود، همیشه همراه. بدون حساب، بدون ثبت‌نام. داده‌های شما هرگز جمع‌آوری نمی‌شود. متن‌باز.",
-  "theme.special": "ویژه",
+  "theme.special": "مشکی",
   "common.prev": "قبلی",
   "common.next": "بعدی",
   "about.version": "نسخه",
@@ -91,5 +91,12 @@
   "backup.exported": "پشتیبان در اسناد ذخیره شد",
   "backup.imported": "{{count}} مورد بازگردانده شد",
   "backup.failed": "چیزی اشتباه پیش رفت",
-  "about.crashesShow_other": "{{count}} مورد"
+  "about.crashesShow_other": "{{count}} مورد",
+  "common.colors": "رنگ",
+  "color.teal": "فیروزه‌ای",
+  "color.blue": "آبی",
+  "color.violet": "بنفش",
+  "color.green": "سبز",
+  "color.amber": "کهربایی",
+  "color.rose": "صورتی"
 }

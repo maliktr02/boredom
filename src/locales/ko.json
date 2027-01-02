@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "인터넷 불요 — 한 번의 다운로드, 언제나 함께. 계정 없음, 가입 없음. 데이터는 절대 수집되지 않습니다. 오픈소스.",
-  "theme.special": "스페셜",
+  "theme.special": "검정",
   "common.prev": "이전",
   "common.next": "다음",
   "about.version": "버전",
@@ -91,5 +91,12 @@
   "backup.exported": "백업을 문서에 저장했습니다",
   "backup.imported": "항목 {{count}}개 복원됨",
   "backup.failed": "문제가 발생했습니다",
-  "about.crashesShow_other": "{{count}}개 항목"
+  "about.crashesShow_other": "{{count}}개 항목",
+  "common.colors": "색상",
+  "color.teal": "청록",
+  "color.blue": "파랑",
+  "color.violet": "보라",
+  "color.green": "초록",
+  "color.amber": "호박색",
+  "color.rose": "로즈"
 }

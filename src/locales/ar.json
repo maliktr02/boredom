@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "لا حاجة للإنترنت — تنزيل واحد، دائمًا معك. لا حساب، لا تسجيل. بياناتك لا تُجمع أبدًا. مفتوح المصدر.",
-  "theme.special": "خاص",
+  "theme.special": "أسود",
   "common.prev": "السابق",
   "common.next": "التالي",
   "about.version": "الإصدار",
@@ -95,5 +95,12 @@
   "about.crashesShow_two": "{{count}} قيدان",
   "about.crashesShow_few": "{{count}} قيود",
   "about.crashesShow_many": "{{count}} قيدًا",
-  "about.crashesShow_other": "{{count}} قيد"
+  "about.crashesShow_other": "{{count}} قيد",
+  "common.colors": "لون",
+  "color.teal": "فيروزي",
+  "color.blue": "أزرق",
+  "color.violet": "بنفسجي",
+  "color.green": "أخضر",
+  "color.amber": "عنبري",
+  "color.rose": "وردي"
 }

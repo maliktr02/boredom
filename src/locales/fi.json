@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "ei internettiä — yksi lataus, aina mukana. ei tiliä, ei rekisteröitymistä. dataasi ei koskaan kerätä. avoin lähdekoodi.",
-  "theme.special": "Erikoinen",
+  "theme.special": "Musta",
   "common.prev": "Edellinen",
   "common.next": "Seuraava",
   "about.version": "Versio",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} merkintää palautettu",
   "backup.failed": "Jotain meni vikaan",
   "about.crashesShow_one": "{{count}} merkintä",
-  "about.crashesShow_other": "{{count}} merkintää"
+  "about.crashesShow_other": "{{count}} merkintää",
+  "common.colors": "Väri",
+  "color.teal": "Turkoosi",
+  "color.blue": "Sininen",
+  "color.violet": "Violetti",
+  "color.green": "Vihreä",
+  "color.amber": "Meripihka",
+  "color.rose": "Rosa"
 }

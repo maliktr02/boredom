@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { initI18n } from "./i18n";
 import {
+  applyAccent,
   applyMotion,
   applyTextSize,
   applyTheme,
@@ -19,6 +20,7 @@ import "./styles/global.css";
 installErrorOverlay();
 initI18n(useSettings.getState().language);
 applyTheme();
+applyAccent();
 applyTextSize();
 applyMotion();
 primeAudio();

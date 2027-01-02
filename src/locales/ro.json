@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "fără internet — o descărcare, mereu cu tine. fără cont, fără înregistrare. datele tale nu sunt colectate niciodată. cod deschis.",
-  "theme.special": "Special",
+  "theme.special": "Negru",
   "common.prev": "Anterior",
   "common.next": "Următor",
   "about.version": "Versiune",
@@ -93,5 +93,12 @@
   "backup.failed": "Ceva a mers prost",
   "about.crashesShow_one": "{{count}} intrare",
   "about.crashesShow_few": "{{count}} intrări",
-  "about.crashesShow_other": "{{count}} intrări"
+  "about.crashesShow_other": "{{count}} intrări",
+  "common.colors": "Culoare",
+  "color.teal": "Turcoaz",
+  "color.blue": "Albastru",
+  "color.violet": "Violet",
+  "color.green": "Verde",
+  "color.amber": "Chihlimbar",
+  "color.rose": "Roz"
 }

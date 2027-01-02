@@ -71,7 +71,7 @@
   "textsize.xl": "XL",
   "about.crashesShow_other": "{{count}} qeyd",
   "welcome.pitch": "internet tələb olunmur — bir yükləmə, həmişə yanında. hesab yoxdur, qeydiyyat yoxdur. məlumatların heç vaxt toplanmır. açıq mənbə.",
-  "theme.special": "Xüsusi",
+  "theme.special": "Qara",
   "common.prev": "Əvvəlki",
   "common.next": "Növbəti",
   "about.version": "Versiya",
@@ -91,5 +91,12 @@
   "backup.import": "Daxil et",
   "backup.exported": "Ehtiyat nüsxə Sənədlərdə saxlanıldı",
   "backup.imported": "{{count}} qeyd bərpa edildi",
-  "backup.failed": "Nəsə səhv getdi"
+  "backup.failed": "Nəsə səhv getdi",
+  "common.colors": "Rəng",
+  "color.teal": "Firuzəyi",
+  "color.blue": "Mavi",
+  "color.violet": "Bənövşəyi",
+  "color.green": "Yaşıl",
+  "color.amber": "Kəhrəba",
+  "color.rose": "Çəhrayı"
 }

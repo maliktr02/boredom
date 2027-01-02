@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}} நுழைவு",
   "about.crashesShow_other": "{{count}} நுழைவுகள்",
   "welcome.pitch": "இணையம் தேவையில்லை — ஒரு பதிவிறக்கம், எப்போதும் உங்களுடன். கணக்கு இல்லை, பதிவு இல்லை. உங்கள் தரவு எப்போதும் சேகரிக்கப்படுவதில்லை. திறந்த மூலம்.",
-  "theme.special": "சிறப்பு",
+  "theme.special": "கருப்பு",
   "common.prev": "முந்தையது",
   "common.next": "அடுத்தது",
   "about.version": "பதிப்பு",
@@ -92,5 +92,12 @@
   "backup.import": "இறக்குமதி",
   "backup.exported": "காப்பு நகல் ஆவணங்களில் சேமிக்கப்பட்டது",
   "backup.imported": "{{count}} நுழைவுகள் மீட்கப்பட்டன",
-  "backup.failed": "ஏதோ தவறு நடந்தது"
+  "backup.failed": "ஏதோ தவறு நடந்தது",
+  "common.colors": "நிறம்",
+  "color.teal": "நீலபசுமை",
+  "color.blue": "நீலம்",
+  "color.violet": "ஊதா",
+  "color.green": "பச்சை",
+  "color.amber": "அம்பர்",
+  "color.rose": "ரோஜா"
 }

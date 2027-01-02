@@ -73,7 +73,7 @@
   "about.crashesShow_few": "{{count}} записи",
   "about.crashesShow_many": "{{count}} записей",
   "welcome.pitch": "без интернета — одно скачивание, всегда с вами. без аккаунта и регистрации. ваши данные никогда не собираются. открытый код.",
-  "theme.special": "Особая",
+  "theme.special": "Чёрный",
   "common.prev": "Назад",
   "common.next": "Далее",
   "about.version": "Версия",
@@ -94,5 +94,12 @@
   "backup.exported": "Копия сохранена в «Документы»",
   "backup.imported": "Записей восстановлено: {{count}}",
   "backup.failed": "Что-то пошло не так",
-  "about.crashesShow_other": "{{count}} записей"
+  "about.crashesShow_other": "{{count}} записей",
+  "common.colors": "Цвет",
+  "color.teal": "Бирюзовый",
+  "color.blue": "Синий",
+  "color.violet": "Фиолетовый",
+  "color.green": "Зелёный",
+  "color.amber": "Янтарный",
+  "color.rose": "Розовый"
 }

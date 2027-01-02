@@ -73,7 +73,7 @@
   "about.crashesShow_few": "{{count}} wpisy",
   "about.crashesShow_many": "{{count}} wpisów",
   "welcome.pitch": "bez internetu — jedno pobranie, zawsze przy Tobie. bez konta, bez rejestracji. Twoje dane nigdy nie są zbierane. otwarte oprogramowanie.",
-  "theme.special": "Specjalny",
+  "theme.special": "Czarny",
   "common.prev": "Poprzedni",
   "common.next": "Następny",
   "about.version": "Wersja",
@@ -94,5 +94,12 @@
   "backup.exported": "Kopia zapasowa zapisana w Dokumentach",
   "backup.imported": "{{count}} wpisów przywrócono",
   "backup.failed": "Coś poszło nie tak",
-  "about.crashesShow_other": "{{count}} wpisów"
+  "about.crashesShow_other": "{{count}} wpisów",
+  "common.colors": "Kolor",
+  "color.teal": "Turkusowy",
+  "color.blue": "Niebieski",
+  "color.violet": "Fioletowy",
+  "color.green": "Zielony",
+  "color.amber": "Bursztynowy",
+  "color.rose": "Różowy"
 }

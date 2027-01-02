@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}}টি এন্ট্রি",
   "about.crashesShow_other": "{{count}}টি এন্ট্রি",
   "welcome.pitch": "ইন্টারনেট লাগে না — একবার ডাউনলোড, সবসময় সঙ্গে। না অ্যাকাউন্ট, না সাইন-আপ। আপনার তথ্য কখনও সংগ্রহ হয় না। ওপেন সোর্স।",
-  "theme.special": "বিশেষ",
+  "theme.special": "কালো",
   "common.prev": "পূর্ববর্তী",
   "common.next": "পরবর্তী",
   "about.version": "সংস্করণ",
@@ -92,5 +92,12 @@
   "backup.import": "আমদানি",
   "backup.exported": "ব্যাকআপ নথিপত্রে সংরক্ষিত হয়েছে",
   "backup.imported": "{{count}}টি এন্ট্রি ফিরে এসেছে",
-  "backup.failed": "কিছু ভুল হয়েছে"
+  "backup.failed": "কিছু ভুল হয়েছে",
+  "common.colors": "রং",
+  "color.teal": "টিল",
+  "color.blue": "নীল",
+  "color.violet": "বেগুনি",
+  "color.green": "সবুজ",
+  "color.amber": "অ্যাম্বার",
+  "color.rose": "গোলাপি"
 }

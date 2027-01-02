@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "bez interneta — jedno preuzimanje, uvijek sa sobom. bez računa, bez registracije. tvoji se podaci nikada ne prikupljaju. otvoreni kod.",
-  "theme.special": "Posebna",
+  "theme.special": "Crna",
   "common.prev": "Prethodni",
   "common.next": "Sljedeći",
   "about.version": "Verzija",
@@ -93,5 +93,12 @@
   "backup.failed": "Nešto je pošlo po zlu",
   "about.crashesShow_one": "{{count}} unos",
   "about.crashesShow_few": "{{count}} unosa",
-  "about.crashesShow_other": "{{count}} unosa"
+  "about.crashesShow_other": "{{count}} unosa",
+  "common.colors": "Boja",
+  "color.teal": "Tirkizna",
+  "color.blue": "Plava",
+  "color.violet": "Ljubičasta",
+  "color.green": "Zelena",
+  "color.amber": "Ćilibarna",
+  "color.rose": "Ružičasta"
 }

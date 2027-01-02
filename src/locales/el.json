@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "χωρίς διαδίκτυο — μία λήψη, πάντα μαζί σου. χωρίς λογαριασμό, χωρίς εγγραφή. τα δεδομένα σου δεν συλλέγονται ποτέ. ανοιχτός κώδικας.",
-  "theme.special": "Ειδικό",
+  "theme.special": "Μαύρο",
   "common.prev": "Προηγούμενο",
   "common.next": "Επόμενο",
   "about.version": "Έκδοση",
@@ -92,5 +92,12 @@
   "backup.imported": "Αποκαταστάθηκαν {{count}} καταχωρίσεις",
   "backup.failed": "Κάτι πήγε στραβά",
   "about.crashesShow_one": "{{count}} καταχώριση",
-  "about.crashesShow_other": "{{count}} καταχωρίσεις"
+  "about.crashesShow_other": "{{count}} καταχωρίσεις",
+  "common.colors": "Χρώμα",
+  "color.teal": "Τουρκουάζ",
+  "color.blue": "Μπλε",
+  "color.violet": "Μωβ",
+  "color.green": "Πράσινο",
+  "color.amber": "Κεχριμπαρί",
+  "color.rose": "Ροζ"
 }

@@ -94,6 +94,74 @@
   --shadow-2: 0 0 0 1px rgba(231, 226, 216, 0.07);
 }
 
+/* ============================================================ accents
+   Palettes picked for color-psychology range and contrast safety:
+   teal = balance/focus (default), blue = trust/calm, violet = creativity,
+   green = eye-rest/growth, amber = warmth/energy, rose = vitality.
+   Light values keep ≥4.5:1 on paper; dark values stay ≥7:1 contrast
+   against ink while staying below glare threshold on AMOLED. */
+:root[data-accent="blue"] {
+  --accent: #3a6ea8;
+  --accent-strong: #2e5a8c;
+  --accent-fg: #f2f6fa;
+  --accent-soft: rgba(58, 110, 168, 0.12);
+}
+:root[data-accent="violet"] {
+  --accent: #6b5b95;
+  --accent-strong: #584a7d;
+  --accent-fg: #f5f3fa;
+  --accent-soft: rgba(107, 91, 149, 0.12);
+}
+:root[data-accent="green"] {
+  --accent: #4c7a46;
+  --accent-strong: #3f673b;
+  --accent-fg: #f3f7f2;
+  --accent-soft: rgba(76, 122, 70, 0.12);
+}
+:root[data-accent="amber"] {
+  --accent: #97682d;
+  --accent-strong: #7f5725;
+  --accent-fg: #faf5ec;
+  --accent-soft: rgba(151, 104, 45, 0.13);
+}
+:root[data-accent="rose"] {
+  --accent: #a85061;
+  --accent-strong: #8e4252;
+  --accent-fg: #faf2f3;
+  --accent-soft: rgba(168, 80, 97, 0.12);
+}
+
+:root[data-theme="dark"][data-accent="blue"] {
+  --accent: #7fb3e3;
+  --accent-strong: #a3cbee;
+  --accent-fg: #14212e;
+  --accent-soft: rgba(127, 179, 227, 0.14);
+}
+:root[data-theme="dark"][data-accent="violet"] {
+  --accent: #b3a4e0;
+  --accent-strong: #c9bde9;
+  --accent-fg: #211b33;
+  --accent-soft: rgba(179, 164, 224, 0.14);
+}
+:root[data-theme="dark"][data-accent="green"] {
+  --accent: #93c68d;
+  --accent-strong: #aed8a9;
+  --accent-fg: #152314;
+  --accent-soft: rgba(147, 198, 141, 0.14);
+}
+:root[data-theme="dark"][data-accent="amber"] {
+  --accent: #dcae63;
+  --accent-strong: #e8c389;
+  --accent-fg: #2c2110;
+  --accent-soft: rgba(220, 174, 99, 0.15);
+}
+:root[data-theme="dark"][data-accent="rose"] {
+  --accent: #e19aa8;
+  --accent-strong: #ecb6c1;
+  --accent-fg: #2e171c;
+  --accent-soft: rgba(225, 154, 168, 0.14);
+}
+
 /* ============================================================ base */
 * {
   box-sizing: border-box;
@@ -755,6 +823,64 @@ button:disabled {
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 700;
+}
+
+/* color: fixed six-dot row (dir=ltr), dots never reflow with translations */
+.grow.color-row {
+  flex-wrap: nowrap;
+  gap: 0.85rem;
+}
+
+.swatch {
+  --sw: var(--accent);
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--sw);
+}
+
+.swatch[data-swatch="teal"] {
+  --sw: #2f6f6a;
+}
+.swatch[data-swatch="blue"] {
+  --sw: #3a6ea8;
+}
+.swatch[data-swatch="violet"] {
+  --sw: #6b5b95;
+}
+.swatch[data-swatch="green"] {
+  --sw: #4c7a46;
+}
+.swatch[data-swatch="amber"] {
+  --sw: #97682d;
+}
+.swatch[data-swatch="rose"] {
+  --sw: #a85061;
+}
+[data-theme="dark"] .swatch[data-swatch="teal"] {
+  --sw: #6fb5ac;
+}
+[data-theme="dark"] .swatch[data-swatch="blue"] {
+  --sw: #7fb3e3;
+}
+[data-theme="dark"] .swatch[data-swatch="violet"] {
+  --sw: #b3a4e0;
+}
+[data-theme="dark"] .swatch[data-swatch="green"] {
+  --sw: #93c68d;
+}
+[data-theme="dark"] .swatch[data-swatch="amber"] {
+  --sw: #dcae63;
+}
+[data-theme="dark"] .swatch[data-swatch="rose"] {
+  --sw: #e19aa8;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 0.19rem var(--bg),
+    0 0 0 0.31rem var(--sw);
 }
 
 /* language stepper: one pill with < name > — arrows inside, like the mockup */

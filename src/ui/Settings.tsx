@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { sfx } from "../platform/sfx";
 import {
   useSettings,
+  type AccentMode,
   type MotionMode,
   type TextSize,
   type ThemeMode,
@@ -13,6 +14,14 @@ import { IconChevronLeft, IconChevronRight } from "./Icons";
 export type AboutSection = "licenses" | "source" | "version" | "devs";
 
 const THEMES: ThemeMode[] = ["system", "light", "dark", "special"];
+const ACCENTS: AccentMode[] = [
+  "teal",
+  "blue",
+  "violet",
+  "green",
+  "amber",
+  "rose",
+];
 const MOTIONS: MotionMode[] = ["system", "full", "low"];
 const SIZES: TextSize[] = ["s", "m", "l", "xl"];
 
@@ -48,6 +57,8 @@ export function Settings({
   const {
     theme,
     setTheme,
+    accent,
+    setAccent,
     language,
     setLanguage,
     textSize,
@@ -101,9 +112,31 @@ export function Settings({
         </div>
 
         <div className="set-card">
+          <span className="label">{t("common.colors")}</span>
+          <span className="grow color-row" dir="ltr">
+            {ACCENTS.map((mode) => (
+              <button
+                key={mode}
+                className="swatch"
+                data-swatch={mode}
+                aria-pressed={accent === mode}
+                aria-label={t(`color.${mode}`)}
+                title={t(`color.${mode}`)}
+                onClick={() => {
+                  sfx("tap");
+                  setAccent(mode);
+                }}
+              />
+            ))}
+          </span>
+        </div>
+
+        <div className="set-card">
           <span className="label">{t("common.language")}</span>
+          {/* dir=ltr pins the buttons physically: ◀ prev always left, ▶ next
+              always right — RTL languages must not swap them */}
           <span className="grow">
-            <span className="lang-stepper">
+            <span className="lang-stepper" dir="ltr">
               <button
                 className="stepper-btn"
                 onClick={() => step(-1)}
@@ -111,7 +144,9 @@ export function Settings({
               >
                 <IconChevronLeft />
               </button>
-              <span className="lang-name">{nameOf(options[current])}</span>
+              <span className="lang-name" dir="auto">
+                {nameOf(options[current])}
+              </span>
               <button
                 className="stepper-btn"
                 onClick={() => step(1)}

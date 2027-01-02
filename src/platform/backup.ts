@@ -102,7 +102,7 @@ export async function backupFileExists(): Promise<boolean> {
   }
 }
 
-/** Web/desktop fallback: download via an <a> element (no Filesystem plugin). */
+/** Web fallback (dev browser): download via an <a> element (no Filesystem plugin). */
 export async function exportBackupWeb(): Promise<void> {
   const file: BackupFile = {
     format: FORMAT,

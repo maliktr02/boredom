@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "internet nélkül — egy letöltés, mindig veled. nincs fiók, nincs regisztráció. az adataid sosem gyűjtjük. nyílt forráskód.",
-  "theme.special": "Speciális",
+  "theme.special": "Fekete",
   "common.prev": "Előző",
   "common.next": "Következő",
   "about.version": "Verzió",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} bejegyzés visszaállítva",
   "backup.failed": "Valami hiba történt",
   "about.crashesShow_one": "{{count}} bejegyzés",
-  "about.crashesShow_other": "{{count}} bejegyzés"
+  "about.crashesShow_other": "{{count}} bejegyzés",
+  "common.colors": "Szín",
+  "color.teal": "Türkiz",
+  "color.blue": "Kék",
+  "color.violet": "Lila",
+  "color.green": "Zöld",
+  "color.amber": "Borostyán",
+  "color.rose": "Rózsaszín"
 }

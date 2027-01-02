@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "इंटरनेट की ज़रूरत नहीं — एक बार डाउनलोड, हमेशा साथ। न कोई अकाउंट, न साइन-अप। आपका डेटा कभी एकत्र नहीं होता। ओपन सोर्स।",
-  "theme.special": "विशेष",
+  "theme.special": "काला",
   "common.prev": "पीछे",
   "common.next": "आगे",
   "about.version": "संस्करण",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} प्रविष्टियाँ बहाल हुईं",
   "backup.failed": "कुछ गड़बड़ हो गई",
   "about.crashesShow_one": "{{count}} प्रविष्टि",
-  "about.crashesShow_other": "{{count}} प्रविष्टियाँ"
+  "about.crashesShow_other": "{{count}} प्रविष्टियाँ",
+  "common.colors": "रंग",
+  "color.teal": "टील",
+  "color.blue": "नीला",
+  "color.violet": "बैंगनी",
+  "color.green": "हरा",
+  "color.amber": "एम्बर",
+  "color.rose": "गुलाबी"
 }

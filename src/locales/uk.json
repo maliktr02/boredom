@@ -73,7 +73,7 @@
   "about.crashesShow_few": "{{count}} записи",
   "about.crashesShow_many": "{{count}} записів",
   "welcome.pitch": "інтернет не потрібен — одне завантаження, завжди з собою. без акаунта, без реєстрації. ваші дані ніколи не збираються. відкритий код.",
-  "theme.special": "Особлива",
+  "theme.special": "Чорний",
   "common.prev": "Попередня",
   "common.next": "Наступна",
   "about.version": "Версія",
@@ -94,5 +94,12 @@
   "backup.exported": "Резервну копію збережено в «Документи»",
   "backup.imported": "{{count}} записів відновлено",
   "backup.failed": "Щось пішло не так",
-  "about.crashesShow_other": "{{count}} записів"
+  "about.crashesShow_other": "{{count}} записів",
+  "common.colors": "Колір",
+  "color.teal": "Бірюзовий",
+  "color.blue": "Синій",
+  "color.violet": "Фіолетовий",
+  "color.green": "Зелений",
+  "color.amber": "Бурштиновий",
+  "color.rose": "Рожевий"
 }

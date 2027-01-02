@@ -72,7 +72,7 @@
   "about.crashesShow_one": "{{count}} erregistro",
   "about.crashesShow_other": "{{count}} erregistro",
   "welcome.pitch": "ez da internetik behar — deskarga bat, beti zurekin. kunturik ez, erregistrorik ez. zure datuak inoiz ez dira biltzen. kode irekia.",
-  "theme.special": "Bereizia",
+  "theme.special": "Beltza",
   "common.prev": "Aurrekoa",
   "common.next": "Hurrengoa",
   "about.version": "Bertsioa",
@@ -92,5 +92,12 @@
   "backup.import": "Inportatu",
   "backup.exported": "Babeskopia Dokumentuetan gorde da",
   "backup.imported": "{{count}} erregistro leheneratu dira",
-  "backup.failed": "Zerbait gaizki joan da"
+  "backup.failed": "Zerbait gaizki joan da",
+  "common.colors": "Kolorea",
+  "color.teal": "Turkesa",
+  "color.blue": "Urdina",
+  "color.violet": "Morea",
+  "color.green": "Berdea",
+  "color.amber": "Anbar",
+  "color.rose": "Arrosa"
 }

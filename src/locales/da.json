@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "intet internet nødvendigt — én download, altid med dig. ingen konto, ingen oprettelse. dine data indsamles aldrig. open source.",
-  "theme.special": "Speciel",
+  "theme.special": "Sort",
   "common.prev": "Forrige",
   "common.next": "Næste",
   "about.version": "Version",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} elementer er gendannet",
   "backup.failed": "Noget gik galt",
   "about.crashesShow_one": "{{count}} element",
-  "about.crashesShow_other": "{{count}} elementer"
+  "about.crashesShow_other": "{{count}} elementer",
+  "common.colors": "Farve",
+  "color.teal": "Turkis",
+  "color.blue": "Blå",
+  "color.violet": "Violet",
+  "color.green": "Grøn",
+  "color.amber": "Rav",
+  "color.rose": "Lyserød"
 }

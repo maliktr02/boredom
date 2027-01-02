@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "tanpa internet — sekali unduh, selalu bersamamu. tanpa akun, tanpa daftar. datamu tidak pernah dikumpulkan. sumber terbuka.",
-  "theme.special": "Istimewa",
+  "theme.special": "Hitam",
   "common.prev": "Sebelumnya",
   "common.next": "Berikutnya",
   "about.version": "Versi",
@@ -91,5 +91,12 @@
   "backup.exported": "Cadangan disimpan ke Dokumen",
   "backup.imported": "{{count}} entri dipulihkan",
   "backup.failed": "Terjadi kesalahan",
-  "about.crashesShow_other": "{{count}} entri"
+  "about.crashesShow_other": "{{count}} entri",
+  "common.colors": "Warna",
+  "color.teal": "Toska",
+  "color.blue": "Biru",
+  "color.violet": "Ungu",
+  "color.green": "Hijau",
+  "color.amber": "Amber",
+  "color.rose": "Mawar"
 }

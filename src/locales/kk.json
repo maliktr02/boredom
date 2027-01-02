@@ -71,7 +71,7 @@
   "textsize.xl": "XL",
   "about.crashesShow_other": "{{count}} жазба",
   "welcome.pitch": "интернет керек емес — бір жүктеп, әрдайым қасыңда. тіркелгі жоқ, тіркелу жоқ. деректерің ешқашан жиналмайды. ашық бастапқы код.",
-  "theme.special": "Ерекше",
+  "theme.special": "Қара",
   "common.prev": "Алдыңғы",
   "common.next": "Келесі",
   "about.version": "Нұсқа",
@@ -91,5 +91,12 @@
   "backup.import": "Импорт",
   "backup.exported": "Сақтық көшірме Құжаттарға сақталды",
   "backup.imported": "{{count}} жазба қалпына келтірілді",
-  "backup.failed": "Бірдеңе дұрыс болмады"
+  "backup.failed": "Бірдеңе дұрыс болмады",
+  "common.colors": "Түс",
+  "color.teal": "Көгілдір",
+  "color.blue": "Көк",
+  "color.violet": "Күлгін",
+  "color.green": "Жасыл",
+  "color.amber": "Кәмір",
+  "color.rose": "Қызғылт"
 }

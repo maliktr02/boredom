@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "ไม่ต้องมีเน็ต — โหลดครั้งเดียว ติดตัวตลอด ไม่มีบัญชี ไม่มีการลงทะเบียน ไม่เก็บข้อมูลของคุณ โอเพนซอร์ส",
-  "theme.special": "พิเศษ",
+  "theme.special": "ดำ",
   "common.prev": "ก่อนหน้า",
   "common.next": "ถัดไป",
   "about.version": "เวอร์ชัน",
@@ -91,5 +91,12 @@
   "backup.exported": "สำรองข้อมูลไว้ใน Documents แล้ว",
   "backup.imported": "กู้คืนแล้ว {{count}} รายการ",
   "backup.failed": "มีอะไรผิดพลาด",
-  "about.crashesShow_other": "{{count}} รายการ"
+  "about.crashesShow_other": "{{count}} รายการ",
+  "common.colors": "สี",
+  "color.teal": "เขียวอมฟ้า",
+  "color.blue": "ฟ้า",
+  "color.violet": "ม่วง",
+  "color.green": "เขียว",
+  "color.amber": "อำพัน",
+  "color.rose": "ชมพู"
 }

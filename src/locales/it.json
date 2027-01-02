@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "senza internet — un download, sempre con te. nessun account, nessuna registrazione. i tuoi dati non vengono mai raccolti. codice aperto.",
-  "theme.special": "Speciale",
+  "theme.special": "Nero",
   "common.prev": "Precedente",
   "common.next": "Successivo",
   "about.version": "Versione",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} voci ripristinate",
   "backup.failed": "Qualcosa è andato storto",
   "about.crashesShow_one": "{{count}} voce",
-  "about.crashesShow_other": "{{count}} voci"
+  "about.crashesShow_other": "{{count}} voci",
+  "common.colors": "Colore",
+  "color.teal": "Verde acqua",
+  "color.blue": "Blu",
+  "color.violet": "Viola",
+  "color.green": "Verde",
+  "color.amber": "Ambra",
+  "color.rose": "Rosa"
 }

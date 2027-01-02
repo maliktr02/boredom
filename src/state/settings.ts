@@ -6,10 +6,14 @@ import { setLanguage, type Language } from "../i18n";
 export type ThemeMode = "system" | "light" | "dark" | "special";
 export type TextSize = "s" | "m" | "l" | "xl";
 export type MotionMode = "system" | "full" | "low";
+/** Accent palettes — chosen for color-psychology coverage and WCAG-safe
+ *  contrast on both paper and ink backgrounds (see global.css tokens). */
+export type AccentMode = "teal" | "blue" | "violet" | "green" | "amber" | "rose";
 const TEXT_SCALE: Record<TextSize, number> = { s: 0.85, m: 1, l: 1.15, xl: 1.3 };
 
 interface SettingsState {
   theme: ThemeMode;
+  accent: AccentMode;
   language: Language | "system";
   textSize: TextSize;
   motion: MotionMode;
@@ -17,6 +21,7 @@ interface SettingsState {
   haptics: boolean;
   welcomeSeen: boolean;
   setTheme: (theme: ThemeMode) => void;
+  setAccent: (accent: AccentMode) => void;
   setLanguage: (language: Language | "system") => void;
   setTextSize: (size: TextSize) => void;
   setMotion: (motion: MotionMode) => void;
@@ -29,6 +34,7 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       theme: "system",
+      accent: "teal",
       language: "system",
       textSize: "m",
       motion: "system",
@@ -38,6 +44,10 @@ export const useSettings = create<SettingsState>()(
       setTheme: (theme) => {
         set({ theme });
         applyTheme();
+      },
+      setAccent: (accent) => {
+        set({ accent });
+        applyAccent();
       },
       setLanguage: (language) => {
         set({ language });
@@ -88,6 +98,15 @@ export function applyTextSize() {
     "--text-scale",
     String(TEXT_SCALE[useSettings.getState().textSize]),
   );
+}
+
+/** Paint the chosen accent palette (teal is the built-in default, so the
+ *  attribute is dropped for it). Orthogonal to theme/variant. */
+export function applyAccent() {
+  const root = document.documentElement;
+  const accent = useSettings.getState().accent;
+  if (accent === "teal") delete root.dataset.accent;
+  else root.dataset.accent = accent;
 }
 
 /** Resolve the effective motion level ("full" | "low"). */

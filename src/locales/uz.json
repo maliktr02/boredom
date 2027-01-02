@@ -71,7 +71,7 @@
   "textsize.xl": "XL",
   "about.crashesShow_other": "{{count}} yozuv",
   "welcome.pitch": "internet shart emas — bir marta yuklab oling, doimo yoningizda. hisob yo'q, ro'yxatdan o'tish yo'q. ma'lumotlaringiz hech qachon yig'ilmaydi. ochiq manba.",
-  "theme.special": "Maxsus",
+  "theme.special": "Qora",
   "common.prev": "Oldingi",
   "common.next": "Keyingi",
   "about.version": "Versiya",
@@ -91,5 +91,12 @@
   "backup.import": "Import",
   "backup.exported": "Zaxira nusxa Hujjatlar papkasiga saqlandi",
   "backup.imported": "{{count}} yozuv tiklandi",
-  "backup.failed": "Biror narsa xato ketdi"
+  "backup.failed": "Biror narsa xato ketdi",
+  "common.colors": "Rang",
+  "color.teal": "Firuza",
+  "color.blue": "Ko'k",
+  "color.violet": "Binafsha",
+  "color.green": "Yashil",
+  "color.amber": "Kehribar",
+  "color.rose": "Pushti"
 }

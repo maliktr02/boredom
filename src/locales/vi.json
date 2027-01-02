@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "không cần mạng — tải một lần, luôn bên bạn. không tài khoản, không đăng ký. dữ liệu của bạn không bao giờ bị thu thập. mã nguồn mở.",
-  "theme.special": "Đặc biệt",
+  "theme.special": "Đen",
   "common.prev": "Trước",
   "common.next": "Tiếp theo",
   "about.version": "Phiên bản",
@@ -91,5 +91,12 @@
   "backup.exported": "Đã sao lưu vào Tài liệu",
   "backup.imported": "đã khôi phục {{count}} mục",
   "backup.failed": "Đã xảy ra lỗi",
-  "about.crashesShow_other": "{{count}} mục"
+  "about.crashesShow_other": "{{count}} mục",
+  "common.colors": "Màu",
+  "color.teal": "Mã não",
+  "color.blue": "Xanh lam",
+  "color.violet": "Tím",
+  "color.green": "Xanh lục",
+  "color.amber": "Hổ phách",
+  "color.rose": "Hồng"
 }

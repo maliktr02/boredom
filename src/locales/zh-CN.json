@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "无需联网 — 一次下载，随身携带。无需账号，无需注册。绝不收集你的数据。开源。",
-  "theme.special": "特别",
+  "theme.special": "黑色",
   "common.prev": "上一个",
   "common.next": "下一个",
   "about.version": "版本",
@@ -91,5 +91,12 @@
   "backup.exported": "备份已保存到「文档」",
   "backup.imported": "已恢复 {{count}} 条记录",
   "backup.failed": "出了点问题",
-  "about.crashesShow_other": "{{count}} 条记录"
+  "about.crashesShow_other": "{{count}} 条记录",
+  "common.colors": "颜色",
+  "color.teal": "青色",
+  "color.blue": "蓝色",
+  "color.violet": "紫色",
+  "color.green": "绿色",
+  "color.amber": "琥珀色",
+  "color.rose": "玫瑰色"
 }

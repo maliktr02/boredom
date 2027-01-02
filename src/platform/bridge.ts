@@ -1,8 +1,8 @@
 /**
  * PlatformBridge — the single seam between game/app code and the host shell
- * (Capacitor on Android/iOS, Tauri on desktop, plain browser in dev).
+ * (Capacitor on Android, plain browser in dev).
  *
- * Game code must NEVER import @capacitor/* or @tauri/* directly.
+ * Game code must NEVER import @capacitor/* directly.
  */
 
 export interface PlatformBridge {

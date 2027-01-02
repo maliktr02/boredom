@@ -1,0 +1,2 @@
+# boredom — supported languages (mirrors src/i18n/languages.ts)
+en tr es de pt-BR ru fr pl zh-CN it nl uk ko ja id vi cs hu sv da nb fi ro el ar fa th hi bg hr he az uz kk ur bn ta ca eu

@@ -70,7 +70,7 @@
   "textsize.l": "L",
   "textsize.xl": "XL",
   "welcome.pitch": "geen internet nodig — één download, altijd bij je. geen account, geen registratie. je gegevens worden nooit verzameld. open source.",
-  "theme.special": "Speciaal",
+  "theme.special": "Zwart",
   "common.prev": "Vorige",
   "common.next": "Volgende",
   "about.version": "Versie",
@@ -92,5 +92,12 @@
   "backup.imported": "{{count}} items hersteld",
   "backup.failed": "Er is iets misgegaan",
   "about.crashesShow_one": "{{count}} item",
-  "about.crashesShow_other": "{{count}} items"
+  "about.crashesShow_other": "{{count}} items",
+  "common.colors": "Kleur",
+  "color.teal": "Turkoois",
+  "color.blue": "Blauw",
+  "color.violet": "Violet",
+  "color.green": "Groen",
+  "color.amber": "Amber",
+  "color.rose": "Roos"
 }
