@@ -105,6 +105,13 @@ body,
   height: 100%;
 }
 
+/* slide-in animations briefly translate the screen past the viewport edge;
+   clip at the root so the page can never scroll horizontally (fixed
+   elements keep their viewport containing block and are unaffected) */
+#root {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -128,6 +135,11 @@ button {
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
+  /* every button centers its content, whatever the language's word length */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   transition:
     background var(--dur-quick) var(--ease-out),
     transform var(--dur-quick) var(--spring),
@@ -292,19 +304,6 @@ button:disabled {
 }
 
 /* ============================================================ settings */
-.settings-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.settings-row .label {
-  color: var(--muted);
-  font-size: var(--text-sm);
-  min-inline-size: 4.5rem;
-}
-
 .segmented {
   display: inline-flex;
   background: var(--surface-1);
@@ -814,15 +813,16 @@ button:disabled {
   font-weight: 750;
   font-size: var(--text-md);
   letter-spacing: -0.01em;
-  flex: 1 1 auto;
+  flex: 1 1 100%; /* label always on its own line → control never shifts by language */
   min-inline-size: 0;
+  text-align: center;
 }
 
 .opt-card .grow {
-  flex: 1 1 8.5rem; /* wraps under the label on narrow cards */
+  flex: 1 1 100%; /* control on its own centered row, fixed geometry */
   min-inline-size: 0;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
 }
 
@@ -862,15 +862,17 @@ button:disabled {
   translate: calc(3.4rem - 1.9rem) 0;
 }
 
-/* mini segmented inside option cards — as compact as it gets */
+/* mini segmented inside option cards — buttons split the width evenly so
+   the control keeps the exact same geometry in every language */
 .opt-card .segmented {
   background: var(--surface-1);
   inline-size: 100%;
+  max-inline-size: 16rem;
   justify-content: center;
 }
 
 .opt-card .segmented button {
-  flex: 0 1 auto;
+  flex: 1 1 0;
   min-inline-size: 0;
   padding-inline: 0.42rem;
   font-size: 0.62rem;
@@ -948,6 +950,25 @@ button:disabled {
   block-size: 1.25em;
   fill: currentColor;
   flex: none;
+  /* block box: no baseline gap, so grid/flex centering is pixel-exact */
+  display: block;
+}
+
+/* optical centering: reicon glyphs sit off-center inside their viewBox */
+.icon-play {
+  translate: -6.3% 0;
+}
+[dir="rtl"] .icon-play {
+  translate: 6.3% 0;
+}
+.icon-chevron-left {
+  translate: 3.5% -3.5%;
+}
+.icon-chevron-right {
+  translate: -3.5% -3.5%;
+}
+.icon-undo {
+  translate: 0 6.2%;
 }
 
 .icon-button {

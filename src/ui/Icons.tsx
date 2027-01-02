@@ -20,32 +20,49 @@ import {
 const W = { weight: "Filled" } as const;
 const O = { weight: "Outline" } as const;
 
+/* reicon glyphs are not perfectly centered in their 24×24 viewBox — these
+   per-icon optical offsets (measured from the rendered bbox) make every
+   icon sit exactly in the middle of its button. The `translate` property
+   is used (not `transform`) so bounce animations can still use transform. */
+
 export function IconPlay() {
-  return <Play className="icon" aria-hidden="true" {...W} />;
+  return <Play className="icon icon-play" aria-hidden="true" {...W} />;
 }
 export function IconStats() {
-  return <ChartBar className="icon" aria-hidden="true" {...W} />;
+  return <ChartBar className="icon icon-stats" aria-hidden="true" {...W} />;
 }
 export function IconSettings() {
-  return <Gear className="icon" aria-hidden="true" {...W} />;
+  return <Gear className="icon icon-settings" aria-hidden="true" {...W} />;
 }
 export function IconBack() {
-  return <ArrowLeft className="icon" aria-hidden="true" {...W} />;
+  return <ArrowLeft className="icon icon-back" aria-hidden="true" {...W} />;
 }
 export function IconUndo() {
-  return <Undo className="icon" aria-hidden="true" {...W} />;
+  return <Undo className="icon icon-undo" aria-hidden="true" {...W} />;
 }
 export function IconRedo() {
-  return <RotateLeft className="icon" aria-hidden="true" {...O} />;
+  return <RotateLeft className="icon icon-undo" aria-hidden="true" {...O} />;
 }
 export function IconPlus() {
-  return <Add className="icon" aria-hidden="true" {...W} />;
+  return <Add className="icon icon-plus" aria-hidden="true" {...W} />;
 }
 export function IconChevronLeft() {
-  return <ChevronLeft className="icon" aria-hidden="true" {...W} />;
+  return (
+    <ChevronLeft
+      className="icon icon-chevron-left"
+      aria-hidden="true"
+      {...W}
+    />
+  );
 }
 export function IconChevronRight() {
-  return <ChevronRight className="icon" aria-hidden="true" {...W} />;
+  return (
+    <ChevronRight
+      className="icon icon-chevron-right"
+      aria-hidden="true"
+      {...W}
+    />
+  );
 }
 
 /* ------------------------------------------------------------ icon button
