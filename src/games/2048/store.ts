@@ -107,8 +107,10 @@ export const useGame2048 = create<GameState>()(
         } else {
           sfx("slide");
           if (result.gained > 0) {
-            sfx("merge");
-            haptic(12);
+            // pitch the knock by the biggest merge of this move
+            const top = Math.pow(2, Math.floor(Math.log2(result.gained)));
+            sfx("merge", { value: top });
+            haptic(top >= 64 ? [10, 18, 14] : 14);
           }
         }
       },

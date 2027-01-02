@@ -3,11 +3,12 @@ import { useTranslation } from "react-i18next";
 import type { TransitionOrigin } from "../App";
 import { motionIsLow } from "../state/settings";
 import { IconBack, IconButton } from "./Icons";
+import { animateSpring } from "./motion";
 import { sfx } from "../platform/sfx";
 
 interface Props {
   title: string;
-  /** midpoint of the card we were opened from (FLIP-style origin) */
+  /** rect of the card we were opened from (shared-element transition) */
   origin: TransitionOrigin | null;
   exiting: boolean;
   onBack: () => void;
@@ -15,8 +16,13 @@ interface Props {
   children: ReactNode;
 }
 
-const SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
-const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+/** Scale of the full-screen shell when collapsed into the tapped card. */
+function cardScale(origin: TransitionOrigin | null, el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  return origin
+    ? { sx: origin.w / r.width, sy: origin.h / r.height }
+    : { sx: 0.86, sy: 0.86 };
+}
 
 export function GameShell({
   title,
@@ -29,33 +35,42 @@ export function GameShell({
   const { t } = useTranslation();
   const root = useRef<HTMLDivElement>(null);
 
-  const setOriginStyle = () => {
-    const el = root.current;
-    if (!el) return;
+  const setOriginStyle = (el: HTMLElement) => {
     if (origin) {
-      const r = el.getBoundingClientRect();
-      el.style.transformOrigin = `${origin.x - r.left}px ${origin.y - r.top}px`;
+      el.style.transformOrigin = `${origin.x - el.getBoundingClientRect().left + origin.w / 2}px ${origin.y - el.getBoundingClientRect().top + origin.h / 2}px`;
     } else {
       el.style.transformOrigin = "50% 40%";
     }
   };
 
-  // Enter: spring-scale out of the card we tapped.
+  // Enter: spring-grow out of the card we tapped (shared-element feel).
   useEffect(() => {
     const el = root.current;
-    if (!el || motionIsLow()) return;
-    setOriginStyle();
-    el.animate(
-      [
-        { opacity: 0, transform: "scale(0.85)" },
-        { opacity: 1, transform: "scale(1)" },
-      ],
-      { duration: 360, easing: SPRING },
-    );
+    if (!el) return;
+    setOriginStyle(el);
+    const { sx, sy } = cardScale(origin, el);
+    animateSpring(
+      el,
+      (v) => ({
+        opacity: Math.min(1, 0.2 + v * 1.4),
+        transform: `scale(${sx + (1 - sx) * v}, ${sy + (1 - sy) * v})`,
+      }),
+      { stiffness: 210, damping: 20 },
+    )?.finished.then(() => {
+      el.style.transform = "";
+    });
+    // the toolbar glides in a beat later
+    const header = el.querySelector<HTMLElement>(".header");
+    if (header && !motionIsLow()) {
+      header.animate(
+        [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1 }],
+        { duration: 300, delay: 90, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Exit: shrink back toward the same origin, then unmount.
+  // Exit: shrink back toward the same card, then unmount.
   useEffect(() => {
     const el = root.current;
     if (!el || !exiting) return;
@@ -63,13 +78,14 @@ export function GameShell({
       onExited();
       return;
     }
-    setOriginStyle();
+    setOriginStyle(el);
+    const { sx, sy } = cardScale(origin, el);
     const anim = el.animate(
       [
-        { opacity: 1, transform: "scale(1)" },
-        { opacity: 0, transform: "scale(0.85)" },
+        { opacity: 1, transform: "scale(1, 1)" },
+        { opacity: 0, transform: `scale(${sx}, ${sy})` },
       ],
-      { duration: 220, easing: EASE_OUT, fill: "forwards" },
+      { duration: 230, easing: "cubic-bezier(0.4, 0, 0.9, 0.5)", fill: "forwards" },
     );
     anim.finished.then(onExited).catch(() => onExited());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -81,7 +97,7 @@ export function GameShell({
         <IconButton
           label={t("common.back")}
           onClick={() => {
-            sfx("tap");
+            sfx("close");
             onBack();
           }}
         >

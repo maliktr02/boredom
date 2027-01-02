@@ -61,37 +61,43 @@ function InkConfetti() {
 
     const css = getComputedStyle(document.documentElement);
     const teal = css.getPropertyValue("--accent").trim() || "#2f6f6a";
+    const strong = css.getPropertyValue("--accent-strong").trim() || teal;
     const ink = css.getPropertyValue("--fg").trim() || "#24282e";
-    const parts = Array.from({ length: 90 }, () => ({
-      x: W / 2 + (Math.random() - 0.5) * W * 0.4,
-      y: H * 0.42,
-      vx: (Math.random() - 0.5) * 9,
-      vy: -Math.random() * 9 - 3,
-      w: 4 + Math.random() * 6,
-      h: 3 + Math.random() * 5,
+    const parts = Array.from({ length: 120 }, (_, i) => ({
+      x: W / 2 + (Math.random() - 0.5) * W * 0.5,
+      y: H * 0.46 + (Math.random() - 0.5) * 20,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 11 - 4,
+      w: 4 + Math.random() * 7,
+      h: 3 + Math.random() * 6,
       r: Math.random() * Math.PI,
-      vr: (Math.random() - 0.5) * 0.3,
-      c: Math.random() < 0.6 ? teal : ink,
+      vr: (Math.random() - 0.5) * 0.4,
+      // paper flutter: sideways sway with its own phase per piece
+      phase: Math.random() * Math.PI * 2,
+      flutter: 0.6 + Math.random() * 1.4,
+      round: i % 5 === 0,
+      c: Math.random() < 0.55 ? teal : Math.random() < 0.5 ? strong : ink,
     }));
 
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
       const t = now - t0;
-      const fade = t < 1500 ? 1 : Math.max(0, 1 - (t - 1500) / 600);
+      const fade = t < 1800 ? 1 : Math.max(0, 1 - (t - 1800) / 700);
       ctx.clearRect(0, 0, W, H);
       for (const p of parts) {
-        p.x += p.vx;
+        p.x += p.vx + Math.sin(t / 150 + p.phase) * p.flutter;
         p.y += p.vy;
-        p.vy += 0.32;
-        p.vx *= 0.99;
+        p.vy += 0.34;
+        p.vx *= 0.985;
         p.r += p.vr;
         ctx.save();
         ctx.globalAlpha = fade;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.r);
         ctx.fillStyle = p.c;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        if (p.round) ctx.fillRect(-p.w / 2, -p.w / 2, p.w, p.w);
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
       if (fade > 0) raf = requestAnimationFrame(tick);
@@ -103,9 +109,37 @@ function InkConfetti() {
   return <canvas ref={ref} className="ink-confetti" aria-hidden="true" />;
 }
 
+/** Eased counter animation for score changes (odometer feel). */
+function useOdometer(value: number): number {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (motionIsLow() || value === from.current) {
+      from.current = value;
+      setShown(value);
+      return;
+    }
+    const a = from.current;
+    const delta = value - a;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / 260);
+      const e = 1 - Math.pow(1 - t, 3);
+      setShown(Math.round(a + delta * e));
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else from.current = value;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return shown;
+}
+
 export function TwentyFortyEight() {
   const { t } = useTranslation();
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const scoreChip = useRef<HTMLSpanElement>(null);
 
   const tiles = useGame2048((s) => s.tiles);
   const dead = useGame2048((s) => s.dead);
@@ -121,10 +155,15 @@ export function TwentyFortyEight() {
   // floating "+N" when the score grows
   const [gain, setGain] = useState<{ id: number; amount: number } | null>(null);
   const prevScore = useRef(score);
+  const shownScore = useOdometer(score);
   useEffect(() => {
     const delta = score - prevScore.current;
     prevScore.current = score;
     if (delta <= 0) return;
+    scoreChip.current?.animate(
+      [{ transform: "scale(1.1)" }, { transform: "scale(1)" }],
+      { duration: 240, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+    );
     const id = Date.now();
     setGain({ id, amount: delta });
     const timer = setTimeout(
@@ -167,11 +206,9 @@ export function TwentyFortyEight() {
   return (
     <div className="g2048">
       <div className="game-toolbar">
-        <span className="stat">
+        <span className="stat" ref={scoreChip}>
           <span className="label">{t("common.score")}</span>
-          <span className="value" key={score}>
-            {score}
-          </span>
+          <span className="value">{shownScore}</span>
           {gain && (
             <span className="score-gain" key={gain.id}>
               +{gain.amount}
@@ -192,7 +229,7 @@ export function TwentyFortyEight() {
       </div>
 
       <div
-        className="board"
+        className={"board" + (status === "lost" ? " lost" : "")}
         onTouchStart={(e) => {
           const touch = e.touches[0];
           touchStart.current = { x: touch.clientX, y: touch.clientY };

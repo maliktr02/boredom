@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Home } from "./ui/Home";
 import { Stats } from "./ui/Stats";
@@ -12,15 +12,18 @@ import { TabBar, type Tab } from "./ui/Icons";
 import { TwentyFortyEight } from "./games/2048/TwentyFortyEight";
 import { platform } from "./platform/bridge";
 import { sfx } from "./platform/sfx";
+import { animateSlideIn } from "./ui/motion";
 import { useSettings, motionIsLow } from "./state/settings";
 
 export type GameId = "2048";
 
-/** Viewport-space midpoint of the card a game was opened from, used as the
- *  transform origin for the enter/exit (FLIP-style) transition. */
+/** Viewport-space rect of the card a game was opened from, used for the
+ *  enter/exit shared-element (FLIP) transition. */
 export interface TransitionOrigin {
   x: number;
   y: number;
+  w: number;
+  h: number;
 }
 
 export default function App() {
@@ -37,7 +40,7 @@ export default function App() {
   const openGame = (id: GameId, rect: DOMRect | null) => {
     setOrigin(
       rect
-        ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        ? { x: rect.left, y: rect.top, w: rect.width, h: rect.height }
         : null,
     );
     setGame(id);
@@ -57,10 +60,28 @@ export default function App() {
 
   const changeTab = (next: Tab) => {
     if (next === tab) return;
-    sfx("tap");
+    sfx("tab");
     setAboutOpen(false);
     setTab(next);
   };
+
+  // directional slide when walking between tabs (RTL aware)
+  const TAB_ORDER: Tab[] = ["play", "stats", "settings"];
+  const tabWrap = useRef<HTMLDivElement>(null);
+  const prevTab = useRef(tab);
+  useEffect(() => {
+    const dir = (TAB_ORDER.indexOf(tab) - TAB_ORDER.indexOf(prevTab.current)) as
+      | number
+      | undefined;
+    prevTab.current = tab;
+    if (tabWrap.current && dir)
+      animateSlideIn(
+        tabWrap.current,
+        Math.sign(dir) as -1 | 1,
+        document.documentElement.dir === "rtl",
+      );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab]);
 
   // Hardware back button (Android), innermost layer first: game → about →
   // non-play tab → play; otherwise unhandled so backButton.ts minimizes.
@@ -110,16 +131,18 @@ export default function App() {
         />
       ) : (
         <>
-          {tab === "play" && <Home onOpen={openGame} />}
-          {tab === "stats" && <Stats />}
-          {tab === "settings" && (
-            <Settings
-              onOpenAbout={(section) => {
-                setAboutSection(section);
-                setAboutOpen(true);
-              }}
-            />
-          )}
+          <div key={tab} ref={tabWrap}>
+            {tab === "play" && <Home onOpen={openGame} />}
+            {tab === "stats" && <Stats />}
+            {tab === "settings" && (
+              <Settings
+                onOpenAbout={(section) => {
+                  setAboutSection(section);
+                  setAboutOpen(true);
+                }}
+              />
+            )}
+          </div>
           <TabBar tab={tab} onChange={changeTab} />
         </>
       )}

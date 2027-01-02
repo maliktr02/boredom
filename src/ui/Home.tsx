@@ -35,7 +35,7 @@ export function Home({ onOpen }: Props) {
               style={{ animationDelay: `${i * 45}ms` }}
               onClick={(e) => {
                 if (!playable) return;
-                sfx("tap");
+                sfx("open");
                 onOpen(playable, e.currentTarget.getBoundingClientRect());
               }}
             >

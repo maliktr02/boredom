@@ -73,11 +73,26 @@
 }
 
 .tile-el.spawned .tile-face {
-  animation: tile-pop var(--dur-tile) var(--spring) backwards;
+  animation: tile-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 
 .tile-el.merged .tile-face {
-  animation: tile-merge 190ms var(--spring);
+  animation: tile-merge 240ms cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+/* merge spark: a soft accent glow that flashes out of the new tile */
+.tile-el.merged .tile-face::after {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 45%, transparent),
+    transparent 68%
+  );
+  animation: merge-spark 300ms ease-out forwards;
 }
 
 /* Tile shades: a warm sand→ink ramp derived from the theme tokens,
@@ -140,14 +155,38 @@
 
 @keyframes tile-pop {
   from {
-    transform: scale(0.4);
+    transform: scale(0.3);
     opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(0.97);
   }
 }
 
 @keyframes tile-merge {
+  0% {
+    transform: scale(0.88);
+  }
   45% {
-    transform: scale(1.16);
+    transform: scale(1.22);
+  }
+  72% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes merge-spark {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.15);
   }
 }
 
@@ -158,10 +197,6 @@
 
 .stat .value {
   display: inline-block;
-}
-
-.stat .value:not(:first-child) {
-  animation: score-bump 240ms var(--spring);
 }
 
 .score-gain {
@@ -175,12 +210,6 @@
   animation: gain-float 700ms var(--ease-out) forwards;
 }
 
-@keyframes score-bump {
-  from {
-    transform: scale(1.35);
-  }
-}
-
 @keyframes gain-float {
   from {
     opacity: 1;
@@ -189,6 +218,29 @@
   to {
     opacity: 0;
     transform: translateY(-1.2rem);
+  }
+}
+
+/* defeat: a short, damped board shudder */
+.board.lost {
+  animation: board-shudder 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes board-shudder {
+  12% {
+    transform: translateX(-6px) rotate(-0.4deg);
+  }
+  28% {
+    transform: translateX(5px) rotate(0.3deg);
+  }
+  46% {
+    transform: translateX(-4px);
+  }
+  64% {
+    transform: translateX(3px);
+  }
+  82% {
+    transform: translateX(-1px);
   }
 }
 
@@ -213,9 +265,16 @@
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(2px);
   border-radius: var(--radius-md);
-  animation: overlay-in 0.25s ease;
+  animation: overlay-in 300ms cubic-bezier(0.34, 1.4, 0.64, 1);
   text-align: center;
   z-index: 3;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 }
 
 .overlay p {
@@ -232,10 +291,4 @@
 .overlay-actions button {
   background: var(--accent);
   color: var(--accent-fg);
-}
-
-@keyframes overlay-in {
-  from {
-    opacity: 0;
-  }
 }
