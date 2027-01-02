@@ -30,10 +30,10 @@ export function BackupCard() {
   };
 
   return (
-    <div className="set-card backup-card">
+    <div className="opt-card backup-card">
       <span className="label">{t("backup.title")}</span>
       <span className="grow">
-        <span className="pill-grid">
+        <span className="pill-stack">
           <button
             className="pill-btn"
             disabled={status === "busy" || !isNative()}

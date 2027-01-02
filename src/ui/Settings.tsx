@@ -181,32 +181,40 @@ export function Settings({
           </div>
         </div>
 
-        <BackupCard />
+        <div className="mini-grid">
+          <BackupCard />
 
-        <div className="set-card">
-          <span className="label">{t("about.title")}</span>
-          <span className="grow">
-            <span className="pill-grid">
-              <button
-                className="pill-btn"
-                onClick={() => onOpenAbout("licenses")}
-              >
-                {t("about.thirdParty")}
-              </button>
-              <button className="pill-btn" onClick={() => onOpenAbout("source")}>
-                {t("about.source")}
-              </button>
-              <button
-                className="pill-btn"
-                onClick={() => onOpenAbout("version")}
-              >
-                {t("about.version")}
-              </button>
-              <button className="pill-btn" onClick={() => onOpenAbout("devs")}>
-                {t("about.devs")}
-              </button>
+          <div className="opt-card">
+            <span className="label">{t("about.title")}</span>
+            <span className="grow">
+              <span className="pill-grid">
+                <button
+                  className="pill-btn"
+                  onClick={() => onOpenAbout("licenses")}
+                >
+                  {t("about.licensesShort")}
+                </button>
+                <button
+                  className="pill-btn"
+                  onClick={() => onOpenAbout("source")}
+                >
+                  {t("about.sourceShort")}
+                </button>
+                <button
+                  className="pill-btn"
+                  onClick={() => onOpenAbout("version")}
+                >
+                  {t("about.version")}
+                </button>
+                <button
+                  className="pill-btn"
+                  onClick={() => onOpenAbout("devs")}
+                >
+                  {t("about.devsShort")}
+                </button>
+              </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
